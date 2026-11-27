@@ -1,0 +1,1099 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Giọng Quê HR</title>
+<meta name="description" content="Giọng Quê HR viết lại email tin xấu của phòng Nhân sự theo giọng miền Trung, kèm voice note đọc sẵn.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Giọng Quê HR: tin xấu, nói bằng giọng quê nhà">
+<meta property="og:description" content="Gửi email cho nghỉ việc bằng giọng quê nhân viên, kèm voice note đọc sẵn. Hiện hỗ trợ miền Trung.">
+<meta property="og:image" content="https://harry-brogrammer.github.io/giong-que-hr/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://harry-brogrammer.github.io/giong-que-hr/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<script>try { const t = localStorage.getItem("gq-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}</script>
+<style>
+/* Landing page SaaS cho phòng Nhân sự. Son Huế cho nút và điểm nhấn, vàng nghệ đánh dấu chữ đã bản địa hoá. */
+:root {
+  --bg: #FAF8F5; --bg-2: #F3EFE9; --surface: #FFFFFF; --ink: #1A1410; --ink-2: #3D342C; --muted: #6F665D;
+  --line: #E7E1D8; --line-2: #D6CDC1;
+  --accent: #B3301C; --accent-hover: #962510; --accent-ink: #FFFFFF; --accent-soft: #FBEBE5;
+  --mark: #F6E1A4; --mark-line: #B07A0A; --good: #23744F; --bad: #B3301C; --mail: #FFFFFF;
+  --feat-bg: #1A1410; --feat-ink: #FAF8F5; --feat-muted: #B9AEA2; --feat-line: #3A312A;
+  --glow: rgba(179, 48, 28, 0.13); --glow-2: rgba(214, 160, 40, 0.14);
+  --shadow: 0 1px 2px rgba(26, 20, 16, 0.05), 0 24px 60px -24px rgba(26, 20, 16, 0.25);
+  --shadow-sm: 0 1px 2px rgba(26, 20, 16, 0.06);
+  --font-ui: "Be Vietnam Pro", "Segoe UI", system-ui, sans-serif;
+  --font-speech: "Source Serif 4", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0E0C0A; --bg-2: #15120F; --surface: #1A1613; --ink: #F4EEE7; --ink-2: #D9D0C5; --muted: #A39888;
+    --line: #2C2621; --line-2: #3D352E;
+    --accent: #F0866C; --accent-hover: #F6A08A; --accent-ink: #1A0E0A; --accent-soft: #2C1913;
+    --mark: #4D3A12; --mark-line: #E8B455; --good: #7FCBA4; --bad: #F59A84; --mail: #141110;
+    --feat-bg: #231C17; --feat-ink: #F4EEE7; --feat-muted: #B3A797; --feat-line: #3D342C;
+    --glow: rgba(240, 134, 108, 0.12); --glow-2: rgba(232, 180, 85, 0.07);
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0E0C0A; --bg-2: #15120F; --surface: #1A1613; --ink: #F4EEE7; --ink-2: #D9D0C5; --muted: #A39888;
+  --line: #2C2621; --line-2: #3D352E;
+  --accent: #F0866C; --accent-hover: #F6A08A; --accent-ink: #1A0E0A; --accent-soft: #2C1913;
+  --mark: #4D3A12; --mark-line: #E8B455; --good: #7FCBA4; --bad: #F59A84; --mail: #141110;
+  --feat-bg: #231C17; --feat-ink: #F4EEE7; --feat-muted: #B3A797; --feat-line: #3D342C;
+  --glow: rgba(240, 134, 108, 0.12); --glow-2: rgba(232, 180, 85, 0.07);
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 30px 70px -30px rgba(0, 0, 0, 0.8);
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 400 16px/1.6 var(--font-ui); overflow-x: hidden; }
+a { color: inherit; }
+p { margin: 0; }
+h1, h2, h3 { margin: 0; }
+[id] { scroll-margin-top: 80px; }
+.container { width: 100%; max-width: 1160px; margin: 0 auto; padding: 0 24px; }
+.eyebrow { font: 600 0.72rem/1.3 var(--font-mono); letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); }
+.muted { color: var(--muted); }
+sup { font-size: 0.7em; }
+
+/* Nút */
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 1px solid transparent; border-radius: 10px; padding: 12px 20px; font: 700 0.95rem/1.2 var(--font-ui); cursor: pointer; background: var(--accent); color: var(--accent-ink); text-decoration: none; transition: background 0.15s, transform 0.15s, box-shadow 0.15s; box-shadow: 0 1px 0 rgba(255,255,255,0.15) inset, 0 6px 18px -8px var(--accent); }
+.btn:hover:not(:disabled) { background: var(--accent-hover); }
+.btn:active:not(:disabled) { transform: translateY(1px); }
+.btn:disabled { opacity: 0.45; cursor: default; box-shadow: none; }
+.btn svg { width: 16px; height: 16px; }
+.btn.sec { background: var(--surface); color: var(--ink); border-color: var(--line-2); box-shadow: var(--shadow-sm); }
+.btn.sec:hover { background: var(--bg-2); }
+.btn.sm { padding: 8px 14px; font-size: 0.86rem; border-radius: 8px; gap: 0; white-space: pre; }
+.ghost { border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); border-radius: 8px; padding: 8px 14px; font: 600 0.88rem var(--font-ui); cursor: pointer; display: inline-flex; align-items: center; gap: 8px; }
+.ghost:hover:not(:disabled) { background: var(--bg-2); }
+.ghost:disabled { opacity: 0.5; cursor: default; }
+.ghost svg { width: 16px; height: 16px; flex: none; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+
+/* Thanh nav */
+.nav { position: sticky; top: 0; z-index: 20; background: color-mix(in srgb, var(--bg) 82%, transparent); backdrop-filter: saturate(1.4) blur(12px); -webkit-backdrop-filter: saturate(1.4) blur(12px); border-bottom: 1px solid var(--line); }
+.nav .container { display: flex; align-items: center; gap: 24px; height: 64px; }
+.logo { display: inline-flex; align-items: center; gap: 10px; font: 800 1.08rem/1 var(--font-ui); letter-spacing: -0.02em; text-decoration: none; white-space: nowrap; }
+.logo .mk { width: 30px; height: 30px; border-radius: 9px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+.logo .mk svg { width: 18px; height: 18px; }
+.logo b { color: var(--accent); font-weight: 800; }
+.nav-links { display: flex; gap: 4px; margin: 0 auto 0 12px; padding: 0; list-style: none; }
+.nav-links a { text-decoration: none; color: var(--muted); font: 500 0.9rem var(--font-ui); padding: 8px 10px; border-radius: 8px; }
+.nav-links a:hover { color: var(--ink); background: var(--bg-2); }
+.nav-end { display: flex; align-items: center; gap: 8px; margin-left: auto; }
+.icon-btn { width: 38px; height: 38px; border-radius: 9px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); display: grid; place-items: center; cursor: pointer; flex: none; }
+.icon-btn:hover { background: var(--bg-2); }
+.icon-btn svg { width: 18px; height: 18px; }
+.icon-btn .moon { display: none; }
+:root[data-theme="dark"] .icon-btn .sun { display: none; }
+:root[data-theme="dark"] .icon-btn .moon { display: block; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .icon-btn .sun { display: none; }
+  :root:not([data-theme="light"]) .icon-btn .moon { display: block; }
+}
+
+/* Hero */
+.hero { position: relative; padding: 88px 0 56px; text-align: center; isolation: isolate; }
+.hero::before { content: ""; position: absolute; inset: -64px 0 -260px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(60% 50% at 50% 0%, var(--glow), transparent 70%),
+    radial-gradient(40% 40% at 85% 30%, var(--glow-2), transparent 70%),
+    linear-gradient(var(--line) 1px, transparent 1px) 0 0 / 56px 56px,
+    linear-gradient(90deg, var(--line) 1px, transparent 1px) 0 0 / 56px 56px;
+  -webkit-mask-image: radial-gradient(70% 60% at 50% 20%, #000 30%, transparent 80%);
+  mask-image: radial-gradient(70% 60% at 50% 20%, #000 30%, transparent 80%); opacity: 0.9; }
+.badge { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 5px 14px 5px 5px; font: 500 0.85rem/1.3 var(--font-ui); color: var(--ink-2); text-decoration: none; box-shadow: var(--shadow-sm); max-width: 100%; }
+.badge b { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 10px; font: 700 0.72rem/1.4 var(--font-ui); letter-spacing: 0.02em; flex: none; }
+.badge:hover { border-color: var(--ink-2); }
+.hero h1 { font: 800 clamp(2.5rem, 7.2vw, 4.6rem)/1.02 var(--font-ui); letter-spacing: -0.045em; margin: 26px auto 22px; max-width: 14ch; text-wrap: balance; }
+.hl { background: linear-gradient(transparent 62%, var(--mark) 62%, var(--mark) 92%, transparent 92%); padding: 0 0.06em; color: var(--accent); }
+.lede { color: var(--muted); max-width: 60ch; margin: 0 auto; font-size: 1.14rem; line-height: 1.6; text-wrap: pretty; }
+.cta-row { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }
+.cta-row .btn { padding: 14px 22px; font-size: 1rem; }
+.facts { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px; margin: 28px 0 0; padding: 0; list-style: none; font-size: 0.87rem; color: var(--muted); }
+.facts li { display: inline-flex; align-items: center; gap: 7px; }
+.facts svg { width: 15px; height: 15px; color: var(--good); flex: none; }
+.facts b { color: var(--ink); font-weight: 600; }
+
+/* Cửa sổ sản phẩm */
+.window { background: var(--surface); border: 1px solid var(--line-2); border-radius: 16px; box-shadow: var(--shadow); overflow: hidden; }
+.chrome { display: flex; align-items: center; gap: 14px; padding: 11px 16px; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.dots { display: flex; gap: 6px; flex: none; }
+.dots i { width: 11px; height: 11px; border-radius: 50%; background: var(--line-2); }
+.url { flex: 1; min-width: 0; text-align: center; font: 400 0.78rem/1.6 var(--font-mono); color: var(--muted); background: var(--surface); border: 1px solid var(--line); border-radius: 7px; padding: 2px 12px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 420px; margin: 0 auto; }
+.chrome-tag { font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--good); flex: none; display: inline-flex; align-items: center; gap: 6px; }
+.chrome-tag::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: var(--good); }
+.app { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); }
+.pane { padding: 24px; display: grid; gap: 16px; align-content: start; min-width: 0; }
+.pane.compose { border-right: 1px solid var(--line); display: flex; flex-direction: column; }
+.field.grow { flex: 1; grid-template-rows: auto minmax(0, 1fr); }
+.field.grow textarea { height: 100%; }
+.pane.preview { background: var(--bg); }
+.pane-title { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.pane-title h3 { font: 700 0.98rem/1.3 var(--font-ui); }
+.pane-title span { font: 400 0.74rem var(--font-mono); color: var(--muted); white-space: nowrap; }
+label, .lbl { font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.field { display: grid; gap: 7px; }
+input[type=text], textarea, select { width: 100%; border: 1px solid var(--line-2); border-radius: 8px; padding: 10px 12px; background: var(--bg); color: var(--ink); font: 400 1rem/1.5 var(--font-ui); transition: border-color 0.15s, box-shadow 0.15s; }
+input[type=text]:hover, textarea:hover, select:hover { border-color: var(--muted); }
+input:focus-visible, textarea:focus-visible, select:focus-visible { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+textarea { min-height: 236px; resize: vertical; }
+select { appearance: auto; }
+.tpls { display: flex; flex-wrap: wrap; gap: 6px; }
+.tpls button { border: 1px solid var(--line-2); background: var(--surface); border-radius: 999px; padding: 6px 13px; font: 600 0.83rem/1.3 var(--font-ui); color: var(--muted); cursor: pointer; transition: all 0.15s; }
+.tpls button:hover { color: var(--ink); border-color: var(--ink-2); }
+.tpls button[aria-pressed=true] { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.bar { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between; padding-top: 4px; }
+.status { font: 400 0.76rem/1.45 var(--font-mono); color: var(--muted); display: grid; gap: 6px; flex: 1; min-width: 200px; }
+.status.err { color: var(--bad); }
+.meter { height: 4px; background: var(--bg-2); border-radius: 2px; overflow: hidden; }
+.meter i { display: block; height: 100%; width: 0; background: var(--accent); transition: width 0.2s; }
+/* Email xem trước */
+.mail { background: var(--mail); border: 1px solid var(--line); border-radius: 12px; overflow: hidden; box-shadow: var(--shadow-sm); }
+.mail .head { padding: 14px 18px; border-bottom: 1px solid var(--line); display: grid; gap: 3px; font-size: 0.86rem; color: var(--muted); }
+.mail .head b { color: var(--ink); font-weight: 600; }
+.mail .subj { font: 800 1.14rem/1.35 var(--font-ui); color: var(--ink); margin-top: 6px; overflow-wrap: anywhere; letter-spacing: -0.01em; }
+.mail .body { padding: 18px; font: 400 1.1rem/1.65 var(--font-speech); overflow-wrap: anywhere; min-height: 120px; transition: opacity 0.2s; }
+.mail .body p { min-height: 1em; }
+.mail .body p + p { margin-top: 8px; }
+.mail .foot { padding: 12px 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; background: var(--bg); }
+.attach { display: inline-flex; align-items: center; gap: 10px; border: 1px solid var(--line-2); border-radius: 10px; padding: 7px 14px 7px 7px; background: var(--surface); color: var(--ink); font: 600 0.86rem/1.3 var(--font-ui); cursor: pointer; text-align: left; }
+.attach:hover:not(:disabled) { border-color: var(--ink-2); }
+.attach:disabled { cursor: default; opacity: 0.55; }
+.attach small { font: 400 0.72rem var(--font-mono); color: var(--muted); }
+.attach .ico { width: 32px; height: 32px; border-radius: 8px; background: var(--accent); color: var(--accent-ink); display: grid; place-items: center; flex: none; }
+.attach .ico svg { width: 15px; height: 15px; }
+.send { font: 600 0.76rem var(--font-mono); color: var(--muted); display: inline-flex; align-items: center; gap: 6px; }
+.send svg { width: 14px; height: 14px; }
+mark { color: inherit; background: var(--mark); box-shadow: inset 0 -2px 0 var(--mark-line); border-radius: 2px; padding: 0 2px; cursor: help; }
+.stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+.stat { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 12px 14px; display: grid; gap: 2px; }
+.stat b { font: 800 1.55rem/1.1 var(--font-ui); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.stat span { font-size: 0.78rem; color: var(--muted); line-height: 1.35; }
+.note { font-size: 0.82rem; color: var(--muted); }
+
+/* Logo khách hàng */
+.logos { padding: 72px 0 24px; text-align: center; }
+.logos p { font-size: 0.88rem; color: var(--muted); }
+.logos ul { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 18px 44px; color: var(--muted); }
+.logos li { display: inline-flex; align-items: center; gap: 8px; opacity: 0.85; white-space: nowrap; }
+.logos svg { width: 20px; height: 20px; flex: none; }
+.lg1 { font: 600 0.95rem var(--font-mono); letter-spacing: 0.18em; }
+.lg2 { font: italic 600 1.35rem var(--font-speech); letter-spacing: -0.01em; }
+.lg3 { font: 800 1.25rem var(--font-ui); letter-spacing: -0.05em; text-transform: lowercase; }
+.lg4 { font: 700 1.1rem var(--font-ui); letter-spacing: -0.01em; }
+.lg5 { font: 400 1.25rem var(--font-speech); }
+.lg6 { font: 800 0.95rem var(--font-ui); letter-spacing: 0.24em; text-transform: uppercase; }
+.logos .fn { margin-top: 18px; font-size: 0.76rem; opacity: 0.8; }
+
+/* Mục chung */
+.section { padding: 96px 0; }
+.section.alt { background: var(--bg-2); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.sec-head { max-width: 680px; margin: 0 auto 48px; text-align: center; display: grid; gap: 14px; justify-items: center; }
+.sec-head h2 { font: 800 clamp(1.85rem, 4.4vw, 2.7rem)/1.1 var(--font-ui); letter-spacing: -0.035em; text-wrap: balance; }
+.sec-head p { color: var(--muted); font-size: 1.05rem; text-wrap: pretty; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 24px; min-width: 0; }
+
+/* Tính năng */
+.features { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.feature { display: grid; gap: 10px; align-content: start; transition: border-color 0.15s, transform 0.15s; }
+.feature:hover { border-color: var(--line-2); transform: translateY(-2px); }
+.feature .fi { width: 40px; height: 40px; border-radius: 10px; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; margin-bottom: 6px; }
+.feature .fi svg { width: 20px; height: 20px; }
+.feature h3 { font: 700 1.05rem/1.35 var(--font-ui); letter-spacing: -0.01em; }
+.feature p { color: var(--muted); font-size: 0.95rem; }
+.feature code { font: 400 0.85em var(--font-mono); background: var(--bg-2); border-radius: 4px; padding: 1px 5px; color: var(--ink-2); }
+
+/* Khách hàng nói gì */
+.quotes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.quote { margin: 0; display: grid; gap: 14px; align-content: space-between; }
+.quote .stars { color: var(--mark-line); letter-spacing: 2px; font-size: 0.9rem; }
+.quote p.say { font: 400 1.22rem/1.45 var(--font-speech); letter-spacing: -0.005em; }
+.quote .tr { font-size: 0.86rem; color: var(--muted); border-left: 2px solid var(--line-2); padding-left: 10px; }
+.quote .who { display: flex; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--muted); padding-top: 14px; border-top: 1px solid var(--line); }
+.quote .who b { display: block; color: var(--ink); font-weight: 600; }
+.quote .av { width: 40px; height: 40px; border-radius: 50%; background: var(--accent-soft); color: var(--accent); display: grid; place-items: center; font: 700 0.85rem var(--font-ui); flex: none; }
+
+/* Bài kiểm tra */
+.quiz-wrap { max-width: 760px; margin: 0 auto; }
+.quiz { padding: 28px; box-shadow: var(--shadow); }
+.cert-head { display: flex; align-items: center; gap: 12px; margin-bottom: 20px; padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.cert-head .seal { width: 40px; height: 40px; border-radius: 50%; border: 2px solid var(--mark-line); color: var(--mark-line); display: grid; place-items: center; flex: none; }
+.cert-head .seal svg { width: 20px; height: 20px; }
+.cert-head b { display: block; font: 700 0.98rem/1.3 var(--font-ui); }
+.cert-head span { font-size: 0.82rem; color: var(--muted); }
+.quiz .q { display: grid; gap: 14px; }
+.quiz .qhead { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+.quiz .qhead .eyebrow { color: var(--muted); }
+.quiz .speech { font: italic 400 clamp(1.4rem, 4.2vw, 1.8rem)/1.4 var(--font-speech); }
+.quiz .opts { display: grid; gap: 8px; }
+.quiz .opts button { text-align: left; border: 1px solid var(--line-2); background: var(--bg); color: var(--ink); border-radius: 10px; padding: 12px 16px; font: 400 0.98rem/1.4 var(--font-ui); cursor: pointer; transition: border-color 0.15s, background 0.15s; }
+.quiz .opts button:hover:not(:disabled) { border-color: var(--ink-2); background: var(--surface); }
+.quiz .opts button:disabled { cursor: default; }
+.quiz .opts button.right { border-color: var(--good); color: var(--good); font-weight: 600; }
+.quiz .opts button.wrong { border-color: var(--bad); color: var(--bad); text-decoration: line-through; }
+.quiz .final { display: grid; gap: 10px; }
+.quiz .final .eyebrow { color: var(--muted); }
+.quiz .final b { font: 800 2.6rem/1 var(--font-ui); letter-spacing: -0.03em; }
+.qprog { height: 4px; background: var(--bg-2); border-radius: 2px; overflow: hidden; }
+.qprog i { display: block; height: 100%; background: var(--accent); transition: width 0.25s; }
+
+/* Lỗi đã biết */
+.log { max-width: 860px; margin: 0 auto; padding: 0; overflow: hidden; }
+.log .item { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 18px; padding: 20px 24px; border-bottom: 1px solid var(--line); }
+.log .item:last-child { border-bottom: 0; }
+.log .tag { justify-self: start; font: 600 0.7rem/1.3 var(--font-mono); letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); border: 1px solid var(--line-2); border-radius: 999px; padding: 4px 10px; height: fit-content; white-space: nowrap; }
+.log .tag.watch { color: var(--mark-line); border-color: var(--mark-line); }
+.log .item p + p { margin-top: 4px; }
+.log q { font: italic 400 1.05rem var(--font-speech); quotes: "“" "”"; }
+
+/* Bảng giá */
+.pricing { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 880px; margin: 0 auto; }
+.plan { display: grid; gap: 20px; align-content: start; padding: 30px; }
+.plan h3 { font: 700 1.1rem/1.3 var(--font-ui); display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.plan .pill { font: 700 0.7rem/1 var(--font-ui); letter-spacing: 0.04em; border-radius: 999px; padding: 5px 10px; background: var(--accent); color: var(--accent-ink); }
+.plan .price { font: 800 2.7rem/1 var(--font-ui); letter-spacing: -0.04em; }
+.plan .price small { font: 500 0.95rem var(--font-ui); letter-spacing: 0; color: var(--muted); }
+.plan .desc { color: var(--muted); font-size: 0.94rem; margin-top: -8px; }
+.plan ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; font-size: 0.94rem; }
+.plan li { display: grid; grid-template-columns: 18px minmax(0, 1fr); gap: 10px; align-items: start; }
+.plan li svg { width: 18px; height: 18px; margin-top: 2px; color: var(--good); }
+.plan li.off { color: var(--muted); }
+.plan li.off svg { color: var(--muted); }
+.plan .btn { width: 100%; }
+.plan.feat { background: var(--feat-bg); color: var(--feat-ink); border-color: var(--feat-line); box-shadow: var(--shadow); }
+.plan.feat .desc, .plan.feat .price small, .plan.feat .sales-note { color: var(--feat-muted); }
+.plan.feat .sub-h { font-size: 0.86rem; color: var(--feat-muted); }
+.plan.feat li svg { color: var(--accent); }
+.sales-note { font-size: 0.84rem; margin-top: -8px; }
+.sales-note:empty { display: none; }
+.price-fn { text-align: center; margin-top: 20px; font-size: 0.84rem; color: var(--muted); }
+
+/* FAQ */
+.faq { max-width: 760px; margin: 0 auto; display: grid; gap: 10px; }
+.faq details { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 0 20px; }
+.faq details[open] { border-color: var(--line-2); }
+.faq summary { list-style: none; cursor: pointer; padding: 18px 0; font: 600 1rem/1.4 var(--font-ui); display: flex; justify-content: space-between; gap: 16px; align-items: center; }
+.faq summary::-webkit-details-marker { display: none; }
+.faq summary::after { content: "+"; font: 400 1.4rem/1 var(--font-ui); color: var(--muted); flex: none; transition: transform 0.2s; }
+.faq details[open] summary::after { transform: rotate(45deg); }
+.faq details p { padding: 0 0 18px; color: var(--muted); font-size: 0.96rem; max-width: 64ch; }
+
+/* CTA cuối */
+.cta-band { padding: 0 0 96px; }
+.cta-box { position: relative; overflow: hidden; background: var(--feat-bg); color: var(--feat-ink); border: 1px solid var(--feat-line); border-radius: 20px; padding: 64px 32px; text-align: center; display: grid; gap: 18px; justify-items: center; isolation: isolate; }
+.cta-box::before { content: ""; position: absolute; inset: 0; z-index: -1; background: radial-gradient(50% 80% at 50% 0%, rgba(240, 134, 108, 0.28), transparent 70%); }
+.cta-box h2 { font: 800 clamp(1.8rem, 4.6vw, 2.8rem)/1.1 var(--font-ui); letter-spacing: -0.035em; max-width: 20ch; text-wrap: balance; }
+.cta-box p { color: var(--feat-muted); max-width: 52ch; }
+.cta-box .btn { margin-top: 8px; }
+
+/* Footer */
+footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56px 0 40px; font-size: 0.9rem; }
+.foot-grid { display: grid; grid-template-columns: 1.6fr repeat(3, minmax(0, 1fr)); gap: 32px; }
+.foot-brand { display: grid; gap: 12px; align-content: start; }
+.foot-brand p { color: var(--muted); max-width: 34ch; }
+.foot-col h4 { margin: 0 0 12px; font: 600 0.7rem/1 var(--font-mono); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+.foot-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.foot-col a { text-decoration: none; color: var(--ink-2); }
+.foot-col a:hover { color: var(--accent); }
+.foot-col .dim { color: var(--muted); }
+.fine { margin-top: 40px; padding-top: 24px; border-top: 1px solid var(--line); font-size: 0.8rem; color: var(--muted); display: grid; gap: 8px; }
+.fine a { color: var(--ink-2); }
+.foot-bottom { margin-top: 20px; display: flex; flex-wrap: wrap; gap: 8px 20px; justify-content: space-between; font-size: 0.8rem; color: var(--muted); }
+
+/* Responsive */
+@media (max-width: 1000px) {
+  .nav-links { display: none; }
+  .app { grid-template-columns: minmax(0, 1fr); }
+  .pane.compose { border-right: 0; border-bottom: 1px solid var(--line); }
+  .features, .quotes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .foot-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .foot-brand { grid-column: 1 / -1; }
+}
+@media (max-width: 680px) {
+  .container { padding: 0 16px; }
+  .nav .container { height: 58px; gap: 12px; }
+  .nav .btn.sm { padding: 8px 12px; }
+  .hero { padding: 52px 0 36px; }
+  .hero h1 { margin: 22px auto 18px; }
+  .lede { font-size: 1.03rem; }
+  .cta-row .btn { flex: 1 1 100%; }
+  .facts { justify-content: flex-start; text-align: left; flex-direction: column; align-items: flex-start; gap: 8px; max-width: 320px; margin-left: auto; margin-right: auto; }
+  .window { border-radius: 12px; }
+  .chrome { padding: 9px 12px; gap: 10px; }
+  .chrome-tag { display: none; }
+  .pane { padding: 18px 16px; }
+  .stats { grid-template-columns: minmax(0, 1fr); }
+  .stat { grid-template-columns: 64px minmax(0, 1fr); align-items: center; gap: 12px; }
+  .section { padding: 72px 0; }
+  .sec-head { margin-bottom: 32px; }
+  .features, .quotes, .pricing { grid-template-columns: minmax(0, 1fr); }
+  .logos ul { gap: 16px 28px; }
+  .quiz { padding: 20px 16px; }
+  .log .item { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 18px 16px; }
+  .plan { padding: 24px 20px; }
+  .cta-box { padding: 48px 20px; border-radius: 16px; }
+  .foot-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; }
+}
+@media (max-width: 380px) {
+  .logo span.word { font-size: 0.98rem; }
+  .nav .btn.sm .long { display: none; }
+}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="container">
+    <a class="logo" href="#top" aria-label="Giọng Quê HR, về đầu trang">
+      <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+      <span class="word">Giọng Quê <b>HR</b></span>
+    </a>
+    <ul class="nav-links">
+      <li><a href="#demo">Sản phẩm</a></li>
+      <li><a href="#tinh-nang">Tính năng</a></li>
+      <li><a href="#khach-hang">Khách hàng</a></li>
+      <li><a href="#chung-chi">Chứng chỉ</a></li>
+      <li><a href="#bang-gia">Bảng giá</a></li>
+      <li><a href="#faq">Hỏi đáp</a></li>
+    </ul>
+    <div class="nav-end">
+      <button class="icon-btn" id="theme" type="button" aria-label="Đổi giao diện sáng hoặc tối">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg>
+      </button>
+      <a class="btn sm" href="#demo">Dùng thử <span class="long">miễn phí</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="container">
+      <a class="badge" href="#demo"><b>Mới</b><span>Voice note giọng Quang Sơn</span></a>
+      <h1>Tin xấu, nói bằng <span class="hl">giọng quê nhà.</span></h1>
+      <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
+      <div class="cta-row">
+        <a class="btn" href="#demo">Soạn email tin xấu
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <a class="btn sec" href="#bang-gia">Xem bảng giá</a>
+      </div>
+      <ul class="facts">
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Miền Bắc, Miền Nam: <b>gói Enterprise</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Học từ <b>7.197</b> câu miền Trung</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chạy trên máy bạn, <b>không gửi email thật</b></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="demo" aria-label="Công cụ bản địa hoá email">
+    <div class="container">
+      <div class="window">
+        <div class="chrome">
+          <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span class="url">app.giongquehr.example/soan-thu</span>
+          <span class="chrome-tag">Đang chạy trên máy bạn</span>
+        </div>
+        <div class="app">
+          <div class="pane compose">
+            <div class="pane-title"><h3>Soạn thư</h3><span>Tiếng phổ thông</span></div>
+            <div class="field">
+              <span class="lbl">Mẫu email</span>
+              <div class="tpls" id="tpls"></div>
+            </div>
+            <div class="field">
+              <label for="to">Gửi tới</label>
+              <select id="to">
+                <option>Nhân viên quê miền Trung</option>
+                <option disabled>Nhân viên quê miền Bắc (gói Enterprise)</option>
+                <option disabled>Nhân viên quê miền Nam (gói Enterprise)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="subj">Tiêu đề</label>
+              <input type="text" id="subj" spellcheck="false">
+            </div>
+            <div class="field grow">
+              <label for="body">Nội dung (tiếng phổ thông)</label>
+              <textarea id="body" spellcheck="false"></textarea>
+            </div>
+            <div class="bar">
+              <div class="status" id="status"><span id="stText">Đang tải model…</span><div class="meter"><i id="stBar"></i></div></div>
+              <button class="btn" id="go" type="button">Bản địa hoá</button>
+            </div>
+          </div>
+
+          <div class="pane preview" aria-live="polite">
+            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span>Giọng miền Trung</span></div>
+            <div class="mail">
+              <div class="head">
+                <span>Từ: <b>Phòng Nhân sự</b> &lt;nhansu@congty.example&gt;</span>
+                <span>Tới: <b>Nhân viên quê miền Trung</b></span>
+                <div class="subj" id="pSubj"></div>
+              </div>
+              <div class="body" id="pBody"></div>
+              <div class="foot">
+                <button class="attach" id="play" type="button" disabled>
+                  <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
+                  <span><span id="playText">voice_note.m4a</span><br><small id="playSub">Quang Sơn đọc</small></span>
+                </button>
+                <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đã lên lịch gửi: 17:00 thứ Sáu</span>
+              </div>
+            </div>
+            <div class="stats">
+              <div class="stat"><b id="sWords">–</b><span>chữ đã bản địa hoá</span></div>
+              <div class="stat"><b id="sEmp">–</b><span>mức thông cảm dự kiến</span></div>
+              <div class="stat"><b id="sSue">–</b><span>khả năng nhân viên khiếu nại</span></div>
+            </div>
+            <p class="note">Chỉ số do phòng Nhân sự tự chấm. Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa. Voice note chỉ có ở email mẫu: máy đọc chạy bằng Python, chưa nhét vừa trình duyệt.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="logos" aria-label="Khách hàng">
+    <div class="container">
+      <p>Được tin dùng bởi các phòng Nhân sự đang tinh gọn bộ máy</p>
+      <ul>
+        <li class="lg1">TOÀN CẦU SỐ</li>
+        <li class="lg2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></svg>Phở Đám Mây</li>
+        <li class="lg3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5" opacity="0.5"/></svg>synergyviệt</li>
+        <li class="lg4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 22 20H2z"/></svg>Tối Ưu Group</li>
+        <li class="lg5">Bánh Lọc <i>Labs</i></li>
+        <li class="lg6">Mưa Holdings</li>
+      </ul>
+      <p class="fn">Số lượng nhân sự của khách hàng được cập nhật theo quý, thường là giảm.</p>
+    </div>
+  </section>
+
+  <section class="section" id="tinh-nang">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Tính năng</span>
+        <h2>Mọi thứ phòng Nhân sự cần để báo tin xấu cho nhẹ nhàng</h2>
+        <p>Không cần học phương ngữ, không cần gặp mặt, không cần giải thích. Chỉ cần bấm một nút.</p>
+      </div>
+      <div class="features">
+        <div class="card feature">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10"/><path d="m15 12 3 3 3-6"/></svg></span>
+          <h3>Bản địa hoá từng dòng</h3>
+          <p>Model đọc từng câu, đổi <code>gì</code> thành <code>chi</code>, <code>này</code> thành <code>ni</code>. Câu nào không cần đổi thì giữ nguyên, để email vẫn đủ trang trọng.</p>
+        </div>
+        <div class="card feature">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
+          <h3>Voice note đọc sẵn</h3>
+          <p>Quang Sơn đọc lần lượt từng dòng bằng giọng miền Trung. Nhân viên nghe tin xấu bằng một giọng ấm, không cần gặp ai.</p>
+        </div>
+        <div class="card feature">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
+          <h3>Chạy ngay trên máy bạn</h3>
+          <p>Model 28 MB chạy trong trình duyệt. Danh sách người bị cho nghỉ không rời khỏi máy của phòng Nhân sự.</p>
+        </div>
+        <div class="card feature">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></span>
+          <h3>Tô vàng chữ đã đổi</h3>
+          <p>Rê chuột vào chữ tô vàng để biết mình vừa nói gì. HR không cần hiểu tiếng miền Trung trước khi gửi.</p>
+        </div>
+        <div class="card feature">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v3l2 1"/></svg></span>
+          <h3>Lên lịch 17:00 thứ Sáu</h3>
+          <p>Khung giờ gửi được các phòng Nhân sự tin dùng nhất. Đã bật sẵn, không có tuỳ chọn tắt.</p>
+        </div>
+        <div class="card feature">
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
+          <h3>Chỉ số thông cảm</h3>
+          <p>Mỗi email có điểm thông cảm và khả năng khiếu nại, do chính phòng Nhân sự chấm. Lên báo cáo cho ban giám đốc rất đẹp.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="khach-hang">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Khách hàng nói gì</span>
+        <h2>Được cả hai phía tin tưởng</h2>
+        <p>Người gửi và người nhận đều hài lòng. Chủ yếu là người gửi.</p>
+      </div>
+      <div class="quotes" id="quotes"></div>
+    </div>
+  </section>
+
+  <section class="section" id="chung-chi">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Đào tạo</span>
+        <h2>Chứng chỉ HR miền Trung</h2>
+        <p>Trước khi gửi, HR cần hiểu được phản hồi của nhân viên. Nghe hoặc đọc câu trả lời, chọn nghĩa đúng.</p>
+      </div>
+      <div class="quiz-wrap">
+        <div class="card quiz">
+          <div class="cert-head">
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>
+            <div><b>Bài thi sát hạch · 6 câu</b><span>Không giới hạn thời gian. Không giới hạn số lần thi lại.</span></div>
+          </div>
+          <div id="quiz"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section alt" id="loi-da-biet">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Trạng thái sản phẩm</span>
+        <h2>Lỗi đã biết</h2>
+        <p>Chúng tôi minh bạch về mọi lỗi. Chúng tôi chỉ không sửa.</p>
+      </div>
+      <div class="card log">
+        <div class="item"><span class="tag">#001 · Không sửa</span><div>
+          <p>Lời chào cuối thư <q>Thân,</q> được dịch thành <q>Xía,</q></p>
+          <p class="note">Đã xem xét. Phòng Nhân sự thấy hợp với nội dung email nên giữ nguyên.</p></div></div>
+        <div class="item"><span class="tag">#002 · Không sửa</span><div>
+          <p><q>Trân trọng,</q> thành <q>Hột trọng,</q> và <q>Trưởng nhóm</q> thành <q>Hột nhóm.</q></p>
+          <p class="note">Chưa ai hiểu "hột" nghĩa là gì, kể cả người miền Trung. Trưởng nhóm đã đồng ý đổi chức danh.</p></div></div>
+        <div class="item"><span class="tag">#003 · Không sửa</span><div>
+          <p><q>Làm thêm giờ cuối tuần</q> thành <q>mần thêm dừ cuối tuần.</q> Chữ "giờ" bị hiểu là "bây giờ".</p>
+          <p class="note">Nghĩa mới: làm thêm, ngay bây giờ. Sát thực tế hơn bản gốc.</p></div></div>
+        <div class="item"><span class="tag watch">#004 · Đang theo dõi</span><div>
+          <p><q>Sếp ơi, em xin nghỉ hôm nay nhé.</q> thành <q>Mưa ơi, em xin nghỉ hôm ni nhé.</q></p>
+          <p class="note">Ở miền Trung, xin nghỉ vì mưa có tỉ lệ được duyệt cao hơn xin sếp. Tính năng này chưa mở cho nhân viên.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="bang-gia">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Bảng giá</span>
+        <h2>Miễn phí cho miền Trung. Các miền khác, mời liên hệ.</h2>
+        <p>Tính phí theo số nhân viên nhận email. Con số này thường giảm sau mỗi kỳ thanh toán.</p>
+      </div>
+      <div class="pricing">
+        <div class="card plan">
+          <h3>Miễn phí</h3>
+          <div class="price">0 ₫ <small>/ nhân viên được thông báo</small></div>
+          <p class="desc">Cho phòng Nhân sự mới bắt đầu tái cấu trúc.</p>
+          <a class="btn sec" href="#demo">Dùng ngay, không cần đăng ký</a>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Trung (Nghệ Tĩnh, Huế và Quảng trộn sẵn)</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>5 mẫu email tin xấu soạn sẵn</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note Quang Sơn cho email mẫu</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chỉ số thông cảm tự chấm</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chứng chỉ HR miền Trung</span></li>
+            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span>Giọng miền Bắc, miền Nam</span></li>
+          </ul>
+        </div>
+        <div class="card plan feat">
+          <h3>Enterprise <span class="pill">Phổ biến</span></h3>
+          <div class="price">Liên hệ</div>
+          <p class="desc">Cho tập đoàn có nhân viên ở cả ba miền và kế hoạch cho cả ba miền.</p>
+          <button class="btn" id="sales" type="button">Liên hệ kinh doanh</button>
+          <p class="sales-note" id="salesNote" aria-live="polite"></p>
+          <p class="sub-h">Mọi thứ trong gói Miễn phí, cộng thêm:</p>
+          <ul>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Bắc</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Nam</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note cho email tự soạn</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Gửi hàng loạt, cùng lúc 17:00 thứ Sáu</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chuyên viên hỗ trợ riêng, trong thời hạn hợp đồng của chuyên viên</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Cam kết SLA: không sửa lỗi #001</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="price-fn">Giá chưa gồm VAT. Gói Miễn phí miễn phí vĩnh viễn, hoặc đến khi có vòng gọi vốn tiếp theo.</p>
+    </div>
+  </section>
+
+  <section class="section alt" id="faq">
+    <div class="container">
+      <div class="sec-head">
+        <span class="eyebrow">Hỏi đáp</span>
+        <h2>Câu hỏi thường gặp</h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Nhân viên của tôi không phải người miền Trung thì sao?</summary>
+          <p>Họ vẫn hiểu được phần lớn email. Phần không hiểu thường là phần tin xấu, nên cũng không sao.</p>
+        </details>
+        <details>
+          <summary>Nội dung email có bị gửi lên máy chủ không?</summary>
+          <p>Không. Model chạy trong trình duyệt của bạn, chữ bạn gõ không đi đâu cả. Chúng tôi cũng không có máy chủ: đội vận hành đã được tinh gọn từ quý trước.</p>
+        </details>
+        <details>
+          <summary>Model có dịch sai không?</summary>
+          <p>Có. Danh sách đầy đủ nằm ở mục Lỗi đã biết. Phòng Nhân sự đánh giá phần lớn lỗi là chấp nhận được, một số lỗi còn được đánh giá cao hơn bản gốc.</p>
+        </details>
+        <details>
+          <summary>Khi nào có giọng miền Bắc và miền Nam?</summary>
+          <p>Đã có trong gói Enterprise. Vui lòng liên hệ bộ phận kinh doanh.</p>
+        </details>
+        <details>
+          <summary>Vì sao email luôn được gửi lúc 17:00 thứ Sáu?</summary>
+          <p>Đây là khung giờ nhân viên có trọn hai ngày cuối tuần để thông cảm.</p>
+        </details>
+        <details>
+          <summary>Giọng Quê HR có thay thế được phòng Nhân sự không?</summary>
+          <p>Chưa. Lộ trình sản phẩm năm sau đang được phòng Nhân sự xem xét.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="section cta-band" style="padding-top: 96px">
+    <div class="container">
+      <div class="cta-box">
+        <span class="eyebrow" style="color: var(--accent)">Bắt đầu trong 30 giây</span>
+        <h2>Tin xấu vẫn là tin xấu. Nhưng giờ nghe thân thương hơn.</h2>
+        <p>Chọn một mẫu email, bấm Bản địa hoá, lên lịch 17:00 thứ Sáu. Phần còn lại để giọng quê lo.</p>
+        <a class="btn" href="#demo">Soạn email đầu tiên
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-brand">
+        <a class="logo" href="#top" aria-label="Giọng Quê HR, về đầu trang">
+          <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
+          <span class="word">Giọng Quê <b>HR</b></span>
+        </a>
+        <p>Bản địa hoá tin xấu cho phòng Nhân sự Việt Nam.</p>
+      </div>
+      <div class="foot-col">
+        <h4>Sản phẩm</h4>
+        <ul>
+          <li><a href="#demo">Soạn thư</a></li>
+          <li><a href="#tinh-nang">Tính năng</a></li>
+          <li><a href="#bang-gia">Bảng giá</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Tài nguyên</h4>
+        <ul>
+          <li><a href="#chung-chi">Chứng chỉ HR</a></li>
+          <li><a href="#loi-da-biet">Lỗi đã biết</a></li>
+          <li><a href="#faq">Hỏi đáp</a></li>
+        </ul>
+      </div>
+      <div class="foot-col">
+        <h4>Công ty</h4>
+        <ul>
+          <li><a href="#khach-hang">Khách hàng</a></li>
+          <li class="dim">Tuyển dụng (tạm dừng)</li>
+          <li class="dim">Đội ngũ (đang cập nhật)</li>
+        </ul>
+      </div>
+    </div>
+    <div class="fine">
+      <p><sup>*</sup> Chưa có nghiên cứu nào chứng minh. Cũng chưa có nghiên cứu nào bác bỏ.</p>
+      <p>"Miền Trung" trong dữ liệu gộp cả Nghệ Tĩnh, Huế và Quảng, nên máy có thể nói "chộ" kiểu Nghệ và "rứa" kiểu Huế trong cùng một email. Dữ liệu: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a>; chữ bạn gõ không gửi đi đâu. Giọng đọc: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Công ty, khách hàng và chỉ số trên trang đều là hư cấu. Một sản phẩm châm biếm của Harry Truong.</p>
+    </div>
+    <div class="foot-bottom">
+      <span>© 2026 Giọng Quê HR. Không phải công ty thật.</span>
+      <span>Làm tại miền Trung, chạy trên máy bạn.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+// Sáng / tối: nhớ lựa chọn trong máy người xem
+document.getElementById("theme").addEventListener("click", () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("gq-theme", root.dataset.theme); } catch (e) {}
+});
+document.getElementById("sales").addEventListener("click", () => {
+  document.getElementById("salesNote").textContent = "Bộ phận kinh doanh đã được tinh gọn trong đợt vừa rồi. Yêu cầu của bạn đã được chuyển cho phòng Nhân sự.";
+});
+</script>
+
+<script type="module">
+import * as ort from "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.22.0/dist/ort.wasm.bundle.min.mjs";
+
+const MODEL = "model/", ORT = "ort/";
+const $ = (id) => document.getElementById(id);
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+// Email mẫu. Mỗi dòng: [câu phổ thông, đầu ra của model Lite]. Hiện ngay khi model còn đang tải;
+// dòng người dùng sửa thì model dịch lại trên trình duyệt.
+const TEMPLATES = {
+  "Cho nghỉ việc": [
+    ["Thông báo về việc chấm dứt hợp đồng lao động", "Thông báo về việc chấm dứt hợp đồng lao động."],
+    ["Chào em,", "Chào em,"],
+    ["Công ty rất tiếc phải thông báo với em một tin không vui.", "Công ty rất tiếc phải thông báo với em một tin không bui."],
+    ["Do tình hình kinh doanh năm nay khó khăn, vị trí của em sẽ không còn nữa kể từ ngày mai.", "Do tình hình kinh doanh năm ni khó khăn, vị trí của em sẽ không còn nựa kể từ ngày mai."],
+    ["Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi.", "Em không làm chi sai cả, chỉ là công ty đã có AI làm việc ni rồi."],
+    ["Em cứ thu dọn đồ đạc, không ai vội đâu.", "Em cứ thu dọn đồ đạc, không ai vội mô."],
+    ["Em đừng mang chuyện này về kể với bố mẹ nhé.", "Em đừng mang chuyện ni về kể với bố mẹ nha."],
+    ["Thân,", "Xía,"],
+    ["Phòng Nhân sự", "Phòng Nhân sự"]],
+  "Không có thưởng Tết": [
+    ["Về chính sách thưởng Tết năm nay", "Về chính sách thưởng Tết năm ni"],
+    ["Chào cả nhà,", "Chào cả nhà,"],
+    ["Năm nay ai cũng vất vả, anh biết chứ.", "Năm ni ai cũng vất vả, anh biết chơ."],
+    ["Nhưng mà thưởng Tết thì năm nay không có đâu.", "Nhưng mà thưởng Tết thì năm ni không có mô."],
+    ["Thay vào đó, mỗi người sẽ nhận được một lời cảm ơn chân thành từ ban giám đốc.", "Thay vào đó, mỗi người sẽ nhận được một lời cảm ơn chân thành từ ban giám đốc."],
+    ["Mọi người về quê ăn Tết vui vẻ, đừng nghĩ gì nhiều nhé.", "Mọi người về quê ăn Tết vui vẻ, đừng nghĩ chi nhiều nhé."],
+    ["Cả nhà thấy vậy có được không nhỉ?", "Cả nhà chộ rứa có được không hè?"],
+    ["Trân trọng,", "Hột trọng,"],
+    ["Ban Giám đốc", "Ban Giám đốc."]],
+  "Làm thêm cuối tuần": [
+    ["Về việc làm thêm giờ cuối tuần này", "Về việc mần thêm dừ cuối tuần ni."],
+    ["Chào team,", "Chào team,"],
+    ["Khách hàng muốn sửa lại toàn bộ giao diện trước thứ Hai.", "Khách hàng muốn sửa lại toàn bộ giao diện trước thứ Hai."],
+    ["Vậy nên cuối tuần này mọi người lên công ty làm thêm nhé.", "Rứa nên cuối tuần ni mọi người lên công ty làm thêm nhé."],
+    ["Công ty sẽ lo cơm trưa, còn tiền làm thêm thì mình tính sau.", "Công ty sẽ lo cơm trưa, còn tiền mần thêm thì mình tính sau."],
+    ["Ai không đi được thì nhắn riêng cho anh biết lý do là gì.", "Ai nỏ đi được thì nhắn riêng cho anh biết lý do là chi."],
+    ["Thân,", "Xía,"],
+    ["Trưởng nhóm", "Hột nhóm."]],
+  "Từ chối tăng lương": [
+    ["Phản hồi về đề xuất tăng lương của em", "Phản hồi về đề xuất tăng lương của em."],
+    ["Chào em,", "Chào em,"],
+    ["Anh đã đọc kỹ đề xuất của em rồi.", "Anh đã đọc kỹ đề xuất của em rồi."],
+    ["Em làm việc rất tốt, cả team ai cũng thấy vậy.", "Em làm việc rất tốt, cả team ai cũng thấy rứa."],
+    ["Nhưng ngân sách năm nay không còn nữa, nên chưa tăng lương được.", "Nhưng ngân sách năm ni không còn nựa, nên chưa tăng lương được."],
+    ["Sao em lại hỏi chuyện này vào lúc này?", "Răng em lại hỏi chuyện ni vô lúc ni?"],
+    ["Năm sau mình xem lại nhé, giờ em cứ cố gắng thêm đi.", "Năm sau mình coi lại hi, dừ em cứ cố gắng thêm đi."],
+    ["Thân,", "Xía,"],
+    ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
+  "Họp 1-1 chiều thứ Sáu": [
+    ["Mời họp nhanh 15 phút", "Mời họp nhanh 15 phút"],
+    ["Chào em,", "Chào em,"],
+    ["Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé.", "Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé."],
+    ["Không có gì đâu, em đừng lo.", "Nỏ có chi mô, em đừng lo."],
+    ["Nhớ mang theo laptop và thẻ nhân viên.", "Nhớ đem theo laptop và thẻ nhân viên."],
+    ["Có gì không hiểu thì em cứ hỏi lại anh nhé.", "Có chi không hiểu thì em cứ hỏi lại anh hi."],
+    ["Thân,", "Xía,"],
+    ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
+};
+const CACHE = new Map(Object.values(TEMPLATES).flat());
+
+// Nghĩa của chữ địa phương (theo bảng phép thay của baseline từ điển, outputs/baselines/lexicon_top.md)
+const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / nào", "hè": "nhỉ", "chơ": "chứ", "răng": "sao", tui: "tôi",
+  "mần": "làm", "nựa": "nữa", mi: "mày", "cấy": "cái", "chộ": "thấy", "nớ": "đó", tau: "tao", ri: "thế này", o: "cô", "hắn": "nó",
+  "gấy": "gái", "tề": "kìa", "nác": "nước", "mệ": "bà", "túi": "tối", "trốc": "đầu", "vô": "vào", "bơ": "nên", "sèm": "thèm",
+  "mướt": "ướt", "dừ": "giờ (bây giờ)", "chừ": "giờ (bây giờ)", "nỏ": "không", "ả": "cô ấy", "cổ": "cô ấy", "ổng": "ông ấy",
+  "bả": "bà ấy", "lạo": "ông ấy", "đó": "đấy", "tê": "kia", "hi": "nhé", "nha": "nhé", "coi": "xem", "đem": "mang", "bui": "vui (?)",
+  "xía": "thân (?)", "hột": "trân / trưởng (?)", "rọng": "ruộng" };
+
+// Giọng đọc làm sẵn (scripts/tts_mientrung.py): câu → file m4a
+let AUDIO = {};
+fetch("audio.json").then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO = j; refreshPlay(); quizRender(); }).catch(() => {});
+const player = new Audio();
+let queue = [], lines = [], playing = false;
+player.addEventListener("ended", () => playNext());
+function playNext() {
+  const f = queue.shift();
+  if (!f) { playing = false; refreshPlay(); return; }
+  player.src = f; player.play().catch(() => { playing = false; refreshPlay(); });
+}
+function playLines(ls) {
+  if (playing) { player.pause(); queue = []; playing = false; refreshPlay(); return; }
+  queue = ls.map((l) => AUDIO[l]); playing = true; refreshPlay(); playNext();
+}
+function refreshPlay() {
+  const ok = lines.length > 0 && lines.every((l) => AUDIO[l]);
+  $("play").disabled = !ok;
+  $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
+  $("playSub").textContent = ok ? "Quang Sơn đọc · bấm để nghe" : "Chỉ có ở email mẫu";
+}
+$("play").addEventListener("click", () => playLines(lines));
+
+// Tô chữ đã đổi: chữ không nằm trong dãy con chung dài nhất với câu gốc
+const core = (t) => t.normalize("NFC").toLowerCase().replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+function diff(src, out) {
+  const a = src.split(/\s+/).filter(Boolean).map(core), toks = out.split(/\s+/).filter(Boolean), b = toks.map(core);
+  const L = Array.from({ length: a.length + 1 }, () => new Array(b.length + 1).fill(0));
+  for (let i = a.length - 1; i >= 0; i--) for (let j = b.length - 1; j >= 0; j--)
+    L[i][j] = a[i] === b[j] ? L[i + 1][j + 1] + 1 : Math.max(L[i + 1][j], L[i][j + 1]);
+  const keep = new Array(b.length).fill(false);
+  for (let i = 0, j = 0; i < a.length && j < b.length;) {
+    if (a[i] === b[j]) { keep[j] = true; i++; j++; } else if (L[i + 1][j] >= L[i][j + 1]) i++; else j++;
+  }
+  let changed = 0;
+  const html = toks.map((t, k) => {
+    if (keep[k] || !b[k]) return esc(t);
+    changed++;
+    const g = GLOSS[b[k]];
+    return `<mark tabindex="0" title="${g ? `${esc(b[k])} = ${esc(g)}` : "máy tự nghĩ ra"}">${esc(t)}</mark>`;
+  }).join(" ");
+  return { html, changed, total: toks.length };
+}
+
+// Mẫu email
+let active = "Cho nghỉ việc";
+function loadTemplate(name) {
+  active = name;
+  const t = TEMPLATES[name];
+  $("subj").value = t[0][0];
+  $("body").value = t.slice(1).map((x) => x[0]).join("\n");
+  [...$("tpls").children].forEach((b) => b.setAttribute("aria-pressed", b.textContent === name));
+  localize();
+}
+$("tpls").innerHTML = Object.keys(TEMPLATES).map((n) => `<button type="button" aria-pressed="false">${esc(n)}</button>`).join("");
+$("tpls").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) loadTemplate(b.textContent); });
+const edited = () => [...$("tpls").children].forEach((b) => b.setAttribute("aria-pressed", "false"));
+$("subj").addEventListener("input", edited);
+$("body").addEventListener("input", edited);
+
+// Bản địa hoá: từng dòng một (model học trên câu ngắn), dòng đã biết lấy từ CACHE
+let busy = false;
+const tidy = (src, out) => {
+  out = out.trim().replace(/^["“](.*)["”]$/, "$1").trim();
+  return /^\p{Lu}/u.test(src) ? out.charAt(0).toUpperCase() + out.slice(1) : out;
+};
+async function convert(src) {
+  if (!src.trim()) return "";
+  if (CACHE.has(src)) return CACHE.get(src);
+  if (!dec) return null;
+  const out = tidy(src, await translate(`miền trung: ${src}`));
+  CACHE.set(src, out);
+  return out;
+}
+async function localize() {
+  if (busy) return;
+  const subj = $("subj").value.trim(), body = $("body").value.split("\n").map((l) => l.trim());
+  const need = [subj, ...body].filter((l) => l && !CACHE.has(l));
+  if (need.length && !dec) { $("stText").textContent = "Model chưa tải xong, đợi một chút rồi bấm lại."; return; }
+  busy = true; $("go").disabled = true;
+  if (need.length) $("pBody").style.opacity = 0.5;
+  try {
+    const s = await convert(subj), outs = [];
+    for (const l of body) outs.push(await convert(l));
+    let changed = 0, total = 0;
+    const ds = diff(subj, s || "");
+    $("pSubj").innerHTML = ds.html || "(không có tiêu đề)";
+    $("pBody").innerHTML = body.map((l, i) => {
+      if (!l) return "<p></p>";
+      const d = diff(l, outs[i]);
+      changed += d.changed; total += d.total;
+      return `<p>${d.html}</p>`;
+    }).join("");
+    changed += ds.changed; total += ds.total;
+    lines = outs.filter(Boolean);
+    const pct = total ? changed / total : 0;
+    $("sWords").textContent = changed;
+    $("sEmp").textContent = `${Math.min(97, Math.round(58 + pct * 160))}%`;
+    $("sSue").textContent = `${Math.max(3, Math.round(41 - pct * 150))}%`;
+  } catch (err) {
+    $("pBody").textContent = `Lỗi: ${err.message || err}`;
+  }
+  $("pBody").style.opacity = 1;
+  busy = false; $("go").disabled = false;
+  if (playing) { player.pause(); queue = []; playing = false; }
+  refreshPlay();
+}
+$("go").addEventListener("click", localize);
+
+// Khách hàng nói gì (câu miền Trung là đầu ra của model; câu không có nghĩa đi kèm là tiếng phổ thông)
+const QUOTES = [
+  ["Tui nhận email ni mà không giận được, răng mà giận được.", "Tôi nhận email này mà không giận được, sao mà giận được.",
+    "Cựu nhân viên", "nghỉ việc từ thứ Sáu tuần trước"],
+  ["Nhân viên đọc xong còn cảm ơn công ty, tui chộ lạ quá.", "Nhân viên đọc xong còn cảm ơn công ty, tôi thấy lạ quá.",
+    "Trưởng phòng Nhân sự", "Công ty TNHH Giải Pháp Số Toàn Cầu, 12 nhân sự (trước đây 40)"],
+  ["Chi phí nhân sự năm nay giảm 70%. Tôi không chắc bao nhiêu phần trăm trong đó là nhờ phần mềm.", "",
+    "Giám đốc Tài chính", "Tối Ưu Group, đã dùng gói Enterprise cho cả ba miền"],
+];
+const initials = (s) => s.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
+$("quotes").innerHTML = QUOTES.map(([say, tr, who, org]) =>
+  `<figure class="card quote"><div style="display:grid;gap:12px"><span class="stars" aria-label="5 trên 5 sao">★★★★★</span>
+   <p class="say">“${esc(say)}”</p>${tr ? `<p class="tr">Nghĩa: ${esc(tr)}</p>` : ""}</div>
+   <figcaption class="who"><span class="av" aria-hidden="true">${esc(initials(who))}</span><span><b>${esc(who)}</b>${esc(org)}</span></figcaption></figure>`).join("");
+
+// Chứng chỉ HR: phản hồi của nhân viên (đầu ra của model), chọn nghĩa đúng
+const QUIZ = [
+  ["Răng lại ri?", ["Răng lại đau rồi à?", "Sao lại thế này?", "Lại đây đi."], 1],
+  ["Tui có làm chi sai mô?", ["Tôi có làm gì sai đâu?", "Tôi làm sai chi nhánh nào à?", "Tôi làm sai mô hình à?"], 0],
+  ["Rứa còn tiền lương tháng ni thì răng?", ["Rửa tiền tháng này thì sao?", "Còn cái răng thì tháng này mới nhổ?", "Vậy còn tiền lương tháng này thì sao?"], 2],
+  ["Ổng nói thật hay nói đùa rứa?", ["Ông ấy nói thật hay nói đùa vậy?", "Ống nước bị rò thật à?", "Ông ấy nói thật là đi rửa bát à?"], 0],
+  ["Không có chi mô, tui về quê mần rọng.", ["Không sao, tôi về quê làm rạp đám cưới.", "Không có gì đâu, tôi về quê làm ruộng.", "Không có chi phí về quê à?"], 1],
+  ["Túi ni ăn chi đây?", ["Túi này đựng gì đây?", "Tuổi này ăn gì cho khoẻ?", "Tối nay ăn gì đây?"], 2],
+];
+const RESULT = [
+  [0, "Chưa đủ điều kiện.", "Vui lòng gửi email bằng tiếng Anh như các công ty khác."],
+  [3, "Được phép gửi,", "nhưng phải cc trưởng phòng."],
+  [6, "Bạn đủ điều kiện làm HR miền Trung.", "Phòng Nhân sự sẽ liên hệ bạn vào chiều thứ Sáu, lúc 5 giờ."],
+];
+let qi = 0, score = 0, answered = false;
+const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
+const prog = (n) => `<div class="qprog" aria-hidden="true"><i style="width:${(100 * n / QUIZ.length).toFixed(1)}%"></i></div>`;
+function quizRender() {
+  const box = $("quiz");
+  if (qi >= QUIZ.length) {
+    const [, head, tail] = RESULT.filter(([t]) => score >= t).pop();
+    box.innerHTML = `<div class="final">${prog(QUIZ.length)}<span class="eyebrow">Kết quả</span><b>${score}/${QUIZ.length}</b>
+      <p><strong>${esc(head)}</strong> ${esc(tail)}</p><div><button class="ghost" id="qAgain" type="button">Làm lại</button></div></div>`;
+    $("qAgain").onclick = () => { qi = 0; score = 0; quizRender(); };
+    return;
+  }
+  const [line, opts, right] = QUIZ[qi];
+  answered = false;
+  box.innerHTML = `<div class="q">${prog(qi)}<div class="qhead"><span class="eyebrow">Câu ${qi + 1}/${QUIZ.length} · Nhân viên trả lời</span>
+      ${AUDIO[line] ? `<button class="ghost" id="qPlay" type="button">${speakerIcon}<span>Nghe</span></button>` : ""}</div>
+    <p class="speech">${esc(line)}</p>
+    <div class="opts">${opts.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div>
+    <div id="qNext"></div></div>`;
+  if (AUDIO[line]) $("qPlay").onclick = () => { player.src = AUDIO[line]; player.play().catch(() => {}); };
+  box.querySelector(".opts").onclick = (e) => {
+    const b = e.target.closest("button");
+    if (!b || answered) return;
+    answered = true;
+    const k = +b.dataset.k;
+    if (k === right) score++; else b.classList.add("wrong");
+    box.querySelectorAll(".opts button").forEach((x) => { x.disabled = true; if (+x.dataset.k === right) x.classList.add("right"); });
+    $("qNext").innerHTML = `<button class="btn" type="button">${qi + 1 < QUIZ.length ? "Câu tiếp" : "Xem kết quả"}</button>`;
+    $("qNext").firstChild.onclick = () => { qi++; quizRender(); };
+  };
+}
+quizRender();
+
+// Tokenizer Unigram và model encoder + decoder (có cache), giống web/lite/index.html
+class Unigram {
+  constructor(tj) {
+    const vocab = tj.model.vocab;
+    this.pieces = vocab.map((v) => v[0]);
+    this.id = new Map(vocab.map((v, i) => [v[0], i]));
+    this.score = vocab.map((v) => v[1]);
+    this.unk = tj.model.unk_id;
+    this.minScore = Math.min(...this.score.filter((s) => s < 0));
+    this.maxLen = Math.max(...this.pieces.map((p) => [...p].length));
+    this.special = new Set((tj.added_tokens || []).map((t) => t.id));
+  }
+  encodeWord(w) {
+    const ch = [...w], n = ch.length, best = new Array(n + 1).fill(-Infinity), back = new Array(n + 1);
+    best[0] = 0;
+    for (let i = 0; i < n; i++) {
+      if (best[i] === -Infinity) continue;
+      let any = false;
+      for (let j = i + 1; j <= Math.min(n, i + this.maxLen); j++) {
+        const id = this.id.get(ch.slice(i, j).join(""));
+        if (id === undefined || this.special.has(id)) continue;
+        any = true;
+        const s = best[i] + this.score[id];
+        if (s > best[j]) { best[j] = s; back[j] = [i, id]; }
+      }
+      if (!any || best[i + 1] === -Infinity) {
+        const s = best[i] + this.minScore - 10;
+        if (s > best[i + 1]) { best[i + 1] = s; back[i + 1] = [i, this.unk]; }
+      }
+    }
+    const ids = [];
+    for (let j = n; j > 0; j = back[j][0]) ids.push(back[j][1]);
+    ids.reverse();
+    return ids.filter((id, k) => !(id === this.unk && ids[k - 1] === this.unk));
+  }
+  encode(text) {
+    const t = text.normalize("NFC").trim().replace(/ {2,}/g, " ");
+    return t.split(" ").filter(Boolean).flatMap((w) => this.encodeWord("▁" + w));
+  }
+  decode(ids) { return ids.filter((i) => !this.special.has(i)).map((i) => this.pieces[i]).join("").replace(/▁/g, " ").trim(); }
+}
+
+ort.env.wasm.numThreads = 1;
+let tok, cfg, enc, dec;
+const i64 = (arr, dims) => new ort.Tensor("int64", BigInt64Array.from(arr, (x) => BigInt(x)), dims);
+async function translate(text, maxNew = 96) {
+  const ids = [...tok.encode(text), cfg.eos_token_id];
+  const mask = i64(ids.map(() => 1), [1, ids.length]);
+  const { last_hidden_state: hidden } = await enc.run({ input_ids: i64(ids, [1, ids.length]), attention_mask: mask });
+  const L = cfg.decoder_layers, H = cfg.heads, D = cfg.d_kv, past = {};
+  for (let i = 0; i < L; i++) for (const k of ["decoder.key", "decoder.value", "encoder.key", "encoder.value"])
+    past[`past_key_values.${i}.${k}`] = new ort.Tensor("float32", new Float32Array(0), [1, H, 0, D]);
+  let cur = cfg.decoder_start_token_id;
+  const out = [];
+  for (let step = 0; step < maxNew; step++) {
+    const r = await dec.run({ encoder_attention_mask: mask, input_ids: i64([cur], [1, 1]), encoder_hidden_states: hidden,
+      use_cache_branch: new ort.Tensor("bool", new Uint8Array([step > 0 ? 1 : 0]), [1]), ...past });
+    const lg = r.logits.data;
+    let best = 0;
+    for (let v = 1; v < lg.length; v++) if (lg[v] > lg[best]) best = v;
+    if (best === cfg.eos_token_id) break;
+    out.push(best);
+    cur = best;
+    for (let i = 0; i < L; i++) {
+      past[`past_key_values.${i}.decoder.key`] = r[`present.${i}.decoder.key`];
+      past[`past_key_values.${i}.decoder.value`] = r[`present.${i}.decoder.value`];
+      if (step === 0) {
+        past[`past_key_values.${i}.encoder.key`] = r[`present.${i}.encoder.key`];
+        past[`past_key_values.${i}.encoder.value`] = r[`present.${i}.encoder.value`];
+      }
+    }
+  }
+  return tok.decode(out);
+}
+window.__mt = { translate: async (t) => tidy(t, await translate(`miền trung: ${t}`)) };
+
+loadTemplate(active);
+
+// Tải model có báo tiến độ
+const got = {};
+async function fetchBytes(url) {
+  const r = await fetch(url);
+  if (!r.ok) throw new Error(`${url}: HTTP ${r.status}`);
+  const total = +r.headers.get("content-length") || 0;
+  got[url] = [0, total];
+  const parts = [];
+  let n = 0;
+  if (r.body && total) {
+    const reader = r.body.getReader();
+    for (;;) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      parts.push(value); n += value.length; got[url] = [n, Math.max(n, total)];
+      const v = Object.values(got), a = v.reduce((s, x) => s + x[0], 0), b = v.reduce((s, x) => s + x[1], 0);
+      $("stBar").style.width = `${(100 * a / b).toFixed(0)}%`;
+      $("stText").textContent = `Đang tải model… ${(a / 1e6).toFixed(0)} / ${(b / 1e6).toFixed(0)} MB. Email mẫu vẫn dùng được.`;
+    }
+  } else { const buf = new Uint8Array(await r.arrayBuffer()); parts.push(buf); n = buf.length; }
+  const out = new Uint8Array(n);
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+const joined = async (files) => {
+  const bufs = await Promise.all(files.map((p) => fetchBytes(MODEL + p)));
+  const out = new Uint8Array(bufs.reduce((s, b) => s + b.length, 0));
+  let o = 0;
+  for (const b of bufs) { out.set(b, o); o += b.length; }
+  return out;
+};
+try {
+  const cj = await fetch(MODEL + "lite.json").then((r) => r.json());
+  const [tj, wasm, eb, db] = await Promise.all([
+    fetch(MODEL + "tokenizer.json").then((r) => r.json()), fetchBytes(ORT + "ort-wasm-simd-threaded.wasm"),
+    joined(cj.files.encoder), joined(cj.files.decoder)]);
+  ort.env.wasm.wasmBinary = wasm.buffer;
+  cfg = cj; tok = new Unigram(tj);
+  const opt = { executionProviders: ["wasm"], graphOptimizationLevel: "all" };
+  [enc, dec] = await Promise.all([ort.InferenceSession.create(eb, opt), ort.InferenceSession.create(db, opt)]);
+  $("stBar").style.width = "100%";
+  $("stText").textContent = "Model sẵn sàng. Sửa email tuỳ ý rồi bấm Bản địa hoá.";
+} catch (err) {
+  $("status").classList.add("err");
+  $("stText").textContent = `Không tải được model: ${err.message || err}. Email mẫu vẫn dùng được.`;
+}
+</script>
+</body>
+</html>
