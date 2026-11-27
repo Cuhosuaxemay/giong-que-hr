@@ -1,88 +1,46 @@
 # Giọng Quê HR
 
-Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại email cho nghỉ việc theo giọng quê của nhân viên, kèm voice note đọc sẵn.
+Chuyển email nội bộ từ tiếng phổ thông sang giọng miền Trung, kèm voice note đọc sẵn. Model AI chạy ngay trên trình duyệt, nội dung email không rời khỏi máy người dùng.
 
-![build](https://img.shields.io/badge/build-passing-brightgreen) ![thông cảm](https://img.shields.io/badge/m%E1%BB%A9c%20th%C3%B4ng%20c%E1%BA%A3m-84%25%20(t%E1%BB%B1%20ch%E1%BA%A5m)-brightgreen) ![miền hỗ trợ](https://img.shields.io/badge/mi%E1%BB%81n%20h%E1%BB%97%20tr%E1%BB%A3-Trung-F2B705) ![backend](https://img.shields.io/badge/backend-kh%C3%B4ng%20c%C3%B3-blue) ![lỗi #001](https://img.shields.io/badge/l%E1%BB%97i%20%23001-kh%C3%B4ng%20s%E1%BB%ADa-red)
+**Dùng thử:** https://taolaolab.com/giong-que-hr/
 
-**Môi trường production:** https://taolaolab.com/giong-que-hr/ (hoạt động 24/7, cao điểm 17:00 thứ Sáu)
+Một sản phẩm của [Taolao Lab](https://taolaolab.com).
 
-## Tổng quan
+## Tính năng
 
-Mỗi năm, hàng nghìn email cho nghỉ việc vẫn được gửi bằng giọng phổ thông. Nhân viên đọc tin xấu bằng một giọng xa lạ, và cảm thấy mình bị đối xử xa lạ.
+- Chuyển đổi từng câu sang giọng miền Trung, giữ nguyên các câu không cần đổi.
+- Tô sáng chữ đã đổi, kèm nghĩa tiếng phổ thông.
+- Voice note giọng Quang Sơn cho 8 email mẫu.
+- Bài luyện nghe 6 câu phản hồi bằng giọng miền Trung.
+- Chạy hoàn toàn trên trình duyệt, không có máy chủ.
 
-Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email như bình thường; hệ thống viết lại từng dòng sang giọng quê của nhân viên, đính kèm voice note, và lên lịch gửi vào 17:00 thứ Sáu.
+## Thông số
 
-| Phổ thông | Giọng Quê HR |
+| Thành phần | Chi tiết |
 |---|---|
-| Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi. | Em không làm **chi** sai cả, chỉ là công ty đã có AI làm việc **ni** rồi. |
-| Không có gì đâu, em đừng lo. | **Nỏ** có **chi** **mô**, em đừng lo. |
-| Thân,<br>Phòng Nhân sự | **Xía,**<br>Phòng Nhân sự |
+| Model | Seq2seq encoder–decoder, bản Lite thu nhỏ từ ViT5 |
+| Kích thước | 21 triệu tham số, lượng tử hoá int8, 28 MB |
+| Dữ liệu huấn luyện | 7.197 câu tiếng miền Trung từ [ViDia2Std](https://huggingface.co/datasets/Biu3010/ViDia2Std) |
+| Runtime | [ONNX Runtime Web](https://onnxruntime.ai/) (WebAssembly) |
+| Giọng đọc | Quang Sơn, [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) |
+| Máy chủ | Không sử dụng |
 
-**Sứ mệnh:** không nhân viên nào phải nghe tin xấu bằng một giọng xa lạ.
+## Giới hạn hiện tại
 
-## Chỉ số chính
+- Chỉ hỗ trợ giọng miền Trung. Dữ liệu gộp Nghệ Tĩnh, Huế và Quảng, nên một email có thể lẫn từ của nhiều vùng.
+- Model đôi khi đổi sai từ, nhất là lời chào và ký tên cuối thư (ví dụ "Thân," thành "Xía,"). Nên xem lại các chữ tô vàng trước khi gửi.
+- Voice note chỉ có cho email mẫu; mô hình giọng đọc chưa chạy được trên trình duyệt.
+- Bộ dữ liệu có 2.915 câu miền Nam và 758 câu miền Bắc, chưa đủ để hỗ trợ hai giọng này.
 
-| Chỉ số | Giá trị |
+## Cấu trúc
+
+| Đường dẫn | Nội dung |
 |---|---|
-| Câu tiếng miền Trung dùng để huấn luyện | 7.197 |
-| Kích thước model | 28 MB |
-| Số server | 0 |
-| Mức thông cảm dự kiến | 84%¹ |
-| Khả năng khiếu nại | 6%¹ |
-| Miền được hỗ trợ | 1/3 |
-| Lỗi đã biết | 6 |
-| Lỗi đã sửa | 1² |
-
-¹ Do phòng Nhân sự tự chấm. Chưa có khảo sát nào.
-² Lỗi trình duyệt nhớ danh sách voice note cũ. Không ai từng thấy lỗi này.
-
-## Kiến trúc hệ thống
-
-| Thành phần | Công nghệ | Ghi chú |
-|---|---|---|
-| Chuyển giọng | Model seq2seq 21 triệu tham số, ONNX int8 | Chạy ngay trên trình duyệt. Nội dung email không rời khỏi máy phòng Nhân sự |
-| Runtime | ONNX Runtime Web (WASM) | |
-| Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
-| Backend | Không có | Không có server thì không có gì để sập |
-| Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
-| Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
-
-## Quyết định thiết kế
-
-### ADR-001: Giữ nguyên "Xía,"
-
-**Bối cảnh.** Trong giai đoạn thử nghiệm, model dịch lời chào cuối thư "Thân," thành "Xía,".
-
-**Quyết định.** Đã có một commit sửa lỗi. Commit đó đã được revert.
-
-**Hệ quả.** Phòng Nhân sự đánh giá "Xía," phù hợp với nội dung email hơn bản gốc.
-
-### ADR-002: Chỉ hỗ trợ miền Trung
-
-**Bối cảnh.** Dữ liệu huấn luyện có 7.197 câu miền Trung, 2.915 câu miền Nam và 758 câu miền Bắc.
-
-**Quyết định.** Ra mắt với miền Trung. Miền Bắc và miền Nam thuộc gói Enterprise.
-
-**Hệ quả.** Nhân viên quê miền Bắc và miền Nam tiếp tục nhận tin xấu bằng giọng phổ thông, như trước.
-
-### ADR-003: Không xây dựng backend
-
-**Bối cảnh.** Backend cần được vận hành, giám sát và trả tiền.
-
-**Quyết định.** Chạy toàn bộ trên trình duyệt của người dùng.
-
-**Hệ quả.** Chi phí hạ tầng: 0 đồng. Chi phí điện: do người dùng chịu.
-
-## Lỗi đã biết
-
-| # | Mô tả | Trạng thái |
-|---|---|---|
-| 001 | "Thân," được dịch thành "Xía," | Không sửa (xem ADR-001) |
-| 002 | "Trân trọng," thành "Hột trọng,"; "Trưởng nhóm" thành "Hột nhóm." | Không sửa. Trưởng nhóm đã đồng ý đổi chức danh |
-| 003 | "Làm thêm giờ" thành "mần thêm dừ" (bây giờ) | Không sửa. Sát thực tế hơn bản gốc |
-| 004 | "Sếp ơi, em xin nghỉ" thành "Mưa ơi, em xin nghỉ" | Đang theo dõi |
-| 005 | "Phòng Kế toán" thành "Phòngế toán." | Không sửa. Phòng Kế toán đã đổi tên thành Phòng Tài chính |
-| 006 | "Từ thứ Hai tuần sau" thành "Mai mốt Hai tuần sau" | Đang theo dõi. AI cũng không biết khi nào là thứ Hai |
+| `index.html` | Toàn bộ giao diện, tokenizer và vòng lặp giải mã |
+| `model/` | Encoder và decoder ONNX int8, tokenizer |
+| `ort/` | Tệp WebAssembly của ONNX Runtime |
+| `audio/`, `audio.json` | Voice note làm sẵn cho từng câu mẫu |
+| `prompts/` | Prompt đã dùng để xây dựng sản phẩm |
 
 ## Chạy trên máy
 
@@ -94,13 +52,7 @@ python3 -m http.server 8000
 
 Rồi mở http://localhost:8000.
 
-## Prompt
-
-Toàn bộ prompt dùng để xây dựng sản phẩm được công khai trong [`prompts/`](prompts/), vì minh bạch.
-
 ## Nguồn và giấy phép
-
-Giọng Quê HR là sản phẩm châm biếm. Không dùng để gửi email cho nghỉ việc thật. Công ty, khách hàng và chỉ số trên trang là hư cấu.
 
 - Dữ liệu huấn luyện: [ViDia2Std](https://huggingface.co/datasets/Biu3010/ViDia2Std) (CC BY-NC 4.0). Model trong `model/` được huấn luyện từ dữ liệu này nên chỉ dùng cho mục đích phi thương mại.
 - Giọng đọc: Quang Sơn của [VieNeu-TTS](https://github.com/pnnbao97/VieNeu-TTS) (Apache 2.0).

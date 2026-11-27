@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Giọng Quê HR</title>
-<meta name="description" content="Giọng Quê HR viết lại email tin xấu của phòng Nhân sự theo giọng miền Trung, kèm voice note đọc sẵn.">
+<meta name="description" content="Giọng Quê HR chuyển email của phòng Nhân sự sang giọng miền Trung, kèm voice note đọc sẵn. Model AI chạy ngay trên trình duyệt.">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Giọng Quê HR: tin xấu, nói bằng giọng quê nhà">
-<meta property="og:description" content="Gửi email cho nghỉ việc bằng giọng quê nhân viên, kèm voice note đọc sẵn. Hiện hỗ trợ miền Trung.">
-<meta property="og:image" content="https://taolaolab.com/giong-que-hr/og.png">
+<meta property="og:title" content="Giọng Quê HR: thông báo nội bộ bằng giọng quê nhà">
+<meta property="og:description" content="Chuyển email nội bộ sang giọng miền Trung, kèm voice note đọc sẵn. Model 28 MB chạy ngay trên trình duyệt, không gửi dữ liệu lên máy chủ.">
+<meta property="og:image" content="https://taolaolab.com/giong-que-hr/og-2.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:url" content="https://taolaolab.com/giong-que-hr/">
@@ -354,6 +354,23 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
   .logo span.word { font-size: 0.98rem; }
   .nav .btn.sm .long { display: none; }
 }
+
+/* Thông số kỹ thuật và từ vựng */
+.spec { max-width: 860px; margin: 0 auto; padding: 8px 24px; }
+.spec dl { margin: 0; }
+.spec dl div { display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--line); }
+.spec dl div:last-child { border-bottom: 0; }
+.spec dt { color: var(--muted); font-size: 0.92rem; }
+.spec dd { margin: 0; font-weight: 600; }
+.spec a { color: inherit; text-decoration-color: var(--line-2); text-underline-offset: 3px; }
+.vocab { list-style: none; margin: 0 auto; padding: 0; max-width: 860px; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.vocab li { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; display: grid; gap: 2px; min-width: 0; }
+.vocab b { font: italic 600 1.15rem/1.3 var(--font-speech); color: var(--ink); }
+.vocab span { font-size: 0.88rem; color: var(--muted); }
+@media (max-width: 720px) {
+  .spec dl div { grid-template-columns: minmax(0, 1fr); gap: 2px; }
+  .vocab { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 </style>
 </head>
 <body>
@@ -365,11 +382,11 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
       <span class="word">Giọng Quê <b>HR</b></span>
     </a>
     <ul class="nav-links">
-      <li><a href="#demo">Sản phẩm</a></li>
+      <li><a href="#demo">Dùng thử</a></li>
       <li><a href="#tinh-nang">Tính năng</a></li>
-      <li><a href="#khach-hang">Khách hàng</a></li>
-      <li><a href="#chung-chi">Chứng chỉ</a></li>
-      <li><a href="#bang-gia">Bảng giá</a></li>
+      <li><a href="#cong-nghe">Công nghệ</a></li>
+      <li><a href="#luyen-nghe">Luyện nghe</a></li>
+      <li><a href="#gioi-han">Giới hạn</a></li>
       <li><a href="#faq">Hỏi đáp</a></li>
     </ul>
     <div class="nav-end">
@@ -386,28 +403,28 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
   <section class="hero">
     <div class="container">
       <a class="badge" href="#demo"><b>Mới</b><span>Voice note giọng Quang Sơn</span></a>
-      <h1>Tin xấu, nói bằng <span class="hl">giọng quê nhà.</span></h1>
-      <p class="lede">Nhân viên dễ thông cảm hơn khi bị cho nghỉ việc bằng chính giọng quê của mình.<sup>*</sup> Giọng Quê HR viết lại email của phòng Nhân sự theo giọng miền Trung trước khi bấm Gửi, kèm voice note đọc sẵn.</p>
+      <h1>Thông báo nội bộ, nói bằng <span class="hl">giọng quê nhà.</span></h1>
+      <p class="lede">Giọng Quê HR chuyển email của phòng Nhân sự từ tiếng phổ thông sang giọng miền Trung và đính kèm voice note đọc sẵn. Model AI chạy ngay trên trình duyệt, nội dung email không rời khỏi máy của bạn.</p>
       <div class="cta-row">
-        <a class="btn" href="#demo">Soạn email tin xấu
+        <a class="btn" href="#demo">Dùng thử ngay
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <a class="btn sec" href="#bang-gia">Xem bảng giá</a>
+        <a class="btn sec" href="#cong-nghe">Tìm hiểu công nghệ</a>
       </div>
       <ul class="facts">
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Hỗ trợ: <b>Miền Trung</b></span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Miền Bắc, Miền Nam: <b>gói Enterprise</b></span></li>
         <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Học từ <b>7.197</b> câu miền Trung</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chạy trên máy bạn, <b>không gửi email thật</b></span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Model <b>28 MB</b> chạy trên trình duyệt</span></li>
+        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span><b>Không gửi</b> dữ liệu lên máy chủ</span></li>
       </ul>
     </div>
   </section>
 
-  <section id="demo" aria-label="Công cụ bản địa hoá email">
+  <section id="demo" aria-label="Công cụ chuyển email sang giọng miền Trung">
     <div class="container">
       <div class="window">
         <div class="chrome">
           <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
-          <span class="url">app.giongquehr.example/soan-thu</span>
+          <span class="url">taolaolab.com/giong-que-hr</span>
           <span class="chrome-tag">Đang chạy trên máy bạn</span>
         </div>
         <div class="app">
@@ -421,8 +438,8 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
               <label for="to">Gửi tới</label>
               <select id="to">
                 <option>Nhân viên quê miền Trung</option>
-                <option disabled>Nhân viên quê miền Bắc (gói Enterprise)</option>
-                <option disabled>Nhân viên quê miền Nam (gói Enterprise)</option>
+                <option disabled>Nhân viên quê miền Bắc (chưa hỗ trợ)</option>
+                <option disabled>Nhân viên quê miền Nam (chưa hỗ trợ)</option>
               </select>
             </div>
             <div class="field">
@@ -440,7 +457,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           </div>
 
           <div class="pane preview" aria-live="polite">
-            <div class="pane-title"><h3>Email nhân viên sẽ nhận</h3><span>Giọng miền Trung</span></div>
+            <div class="pane-title"><h3>Bản xem trước</h3><span>Giọng miền Trung</span></div>
             <div class="mail">
               <div class="head">
                 <span>Từ: <b>Phòng Nhân sự</b> &lt;nhansu@congty.example&gt;</span>
@@ -453,33 +470,18 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
                   <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg></span>
                   <span><span id="playText">voice_note.m4a</span><br><small id="playSub">Quang Sơn đọc</small></span>
                 </button>
-                <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Đã lên lịch gửi: 17:00 thứ Sáu</span>
+                <span class="send"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>Xử lý trên máy bạn</span>
               </div>
             </div>
             <div class="stats">
-              <div class="stat"><b id="sWords">–</b><span>chữ đã bản địa hoá</span></div>
-              <div class="stat"><b id="sEmp">–</b><span>mức thông cảm dự kiến</span></div>
-              <div class="stat"><b id="sSue">–</b><span>khả năng nhân viên khiếu nại</span></div>
+              <div class="stat"><b id="sWords">–</b><span>chữ đã chuyển giọng</span></div>
+              <div class="stat"><b id="sTotal">–</b><span>tổng số chữ</span></div>
+              <div class="stat"><b id="sPct">–</b><span>tỉ lệ chuyển đổi</span></div>
             </div>
-            <p class="note">Chỉ số do phòng Nhân sự tự chấm. Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa. Voice note chỉ có ở email mẫu: máy đọc chạy bằng Python, chưa nhét vừa trình duyệt.</p>
+            <p class="note">Rê chuột (hoặc chạm) vào chữ tô vàng để xem nghĩa tiếng phổ thông. Voice note có sẵn cho các email mẫu.</p>
           </div>
         </div>
       </div>
-    </div>
-  </section>
-
-  <section class="logos" aria-label="Khách hàng">
-    <div class="container">
-      <p>Được tin dùng bởi các phòng Nhân sự đang tinh gọn bộ máy</p>
-      <ul>
-        <li class="lg1">TOÀN CẦU SỐ</li>
-        <li class="lg2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M7 18a4.5 4.5 0 0 1-.5-9A6 6 0 0 1 18 9.5a4 4 0 0 1-.5 8.5z"/></svg>Phở Đám Mây</li>
-        <li class="lg3"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="8" cy="12" r="5"/><circle cx="16" cy="12" r="5" opacity="0.5"/></svg>synergyviệt</li>
-        <li class="lg4"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 3 22 20H2z"/></svg>Tối Ưu Group</li>
-        <li class="lg5">Bánh Lọc <i>Labs</i></li>
-        <li class="lg6">Mưa Holdings</li>
-      </ul>
-      <p class="fn">Số lượng nhân sự của khách hàng được cập nhật theo quý, thường là giảm.</p>
     </div>
   </section>
 
@@ -487,67 +489,100 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
     <div class="container">
       <div class="sec-head">
         <span class="eyebrow">Tính năng</span>
-        <h2>Mọi thứ phòng Nhân sự cần để báo tin xấu cho nhẹ nhàng</h2>
-        <p>Không cần học phương ngữ, không cần gặp mặt, không cần giải thích. Chỉ cần bấm một nút.</p>
+        <h2>Truyền thông nội bộ gần gũi hơn, không cần học phương ngữ</h2>
+        <p>Phòng Nhân sự soạn email như bình thường. Giọng Quê HR lo phần còn lại.</p>
       </div>
       <div class="features">
         <div class="card feature">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h7M4 17h10"/><path d="m15 12 3 3 3-6"/></svg></span>
-          <h3>Bản địa hoá từng dòng</h3>
-          <p>Model đọc từng câu, đổi <code>gì</code> thành <code>chi</code>, <code>này</code> thành <code>ni</code>. Câu nào không cần đổi thì giữ nguyên, để email vẫn đủ trang trọng.</p>
+          <h3>Chuyển đổi từng câu</h3>
+          <p>Model xử lý từng câu, đổi <code>gì</code> thành <code>chi</code>, <code>này</code> thành <code>ni</code>. Câu không cần đổi được giữ nguyên để email vẫn trang trọng.</p>
         </div>
         <div class="card feature">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 6a8.5 8.5 0 0 1 0 12"/></svg></span>
           <h3>Voice note đọc sẵn</h3>
-          <p>Quang Sơn đọc lần lượt từng dòng bằng giọng miền Trung. Nhân viên nghe tin xấu bằng một giọng ấm, không cần gặp ai.</p>
+          <p>Giọng Quang Sơn đọc lần lượt từng dòng bằng giọng miền Trung, đính kèm ngay trong email.</p>
         </div>
         <div class="card feature">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/></svg></span>
-          <h3>Chạy ngay trên máy bạn</h3>
-          <p>Model 28 MB chạy trong trình duyệt. Danh sách người bị cho nghỉ không rời khỏi máy của phòng Nhân sự.</p>
+          <h3>Chạy trên thiết bị</h3>
+          <p>Model 28 MB chạy trong trình duyệt. Nội dung email và thông tin nhân viên không rời khỏi máy của phòng Nhân sự.</p>
         </div>
         <div class="card feature">
           <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m9 11-6 6v3h9l3-3"/><path d="m22 12-4.6 4.6a2 2 0 0 1-2.8 0l-5.2-5.2a2 2 0 0 1 0-2.8L14 4"/></svg></span>
-          <h3>Tô vàng chữ đã đổi</h3>
-          <p>Rê chuột vào chữ tô vàng để biết mình vừa nói gì. HR không cần hiểu tiếng miền Trung trước khi gửi.</p>
+          <h3>Tô sáng và chú nghĩa</h3>
+          <p>Mọi chữ đã đổi được tô vàng kèm nghĩa tiếng phổ thông, giúp người gửi kiểm tra lại trước khi gửi.</p>
         </div>
         <div class="card feature">
-          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M16 3v4M8 3v4M3 10h18M12 14v3l2 1"/></svg></span>
-          <h3>Lên lịch 17:00 thứ Sáu</h3>
-          <p>Khung giờ gửi được các phòng Nhân sự tin dùng nhất. Đã bật sẵn, không có tuỳ chọn tắt.</p>
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></span>
+          <h3>Dùng ngay, không cài đặt</h3>
+          <p>Mở trang là dùng được. Không cần tài khoản, không cần cài phần mềm.</p>
         </div>
         <div class="card feature">
-          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></span>
-          <h3>Chỉ số thông cảm</h3>
-          <p>Mỗi email có điểm thông cảm và khả năng khiếu nại, do chính phòng Nhân sự chấm. Lên báo cáo cho ban giám đốc rất đẹp.</p>
+          <span class="fi"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></span>
+          <h3>Mã nguồn mở</h3>
+          <p>Mã nguồn và prompt được công khai trên GitHub để cộng đồng kiểm chứng và dùng lại.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section alt" id="khach-hang">
+  <section class="section alt" id="cong-nghe">
     <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">Khách hàng nói gì</span>
-        <h2>Được cả hai phía tin tưởng</h2>
-        <p>Người gửi và người nhận đều hài lòng. Chủ yếu là người gửi.</p>
+        <span class="eyebrow">Công nghệ</span>
+        <h2>Một model nhỏ, chạy hoàn toàn trên trình duyệt</h2>
+        <p>Toàn bộ quá trình chuyển đổi diễn ra trên máy người dùng. Không có máy chủ nào nhận nội dung email.</p>
       </div>
-      <div class="quotes" id="quotes"></div>
+      <div class="card spec">
+        <dl>
+          <div><dt>Kiến trúc</dt><dd>Seq2seq encoder–decoder, bản Lite thu nhỏ từ ViT5</dd></div>
+          <div><dt>Kích thước</dt><dd>21 triệu tham số, lượng tử hoá int8, 28 MB</dd></div>
+          <div><dt>Dữ liệu huấn luyện</dt><dd>7.197 câu tiếng miền Trung từ bộ <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a></dd></div>
+          <div><dt>Runtime</dt><dd><a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a> (WebAssembly)</dd></div>
+          <div><dt>Giọng đọc</dt><dd>Quang Sơn, <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a></dd></div>
+          <div><dt>Máy chủ</dt><dd>Không sử dụng</dd></div>
+        </dl>
+      </div>
+
+      <div class="sec-head" style="margin-top: 72px">
+        <span class="eyebrow">Từ vựng</span>
+        <h2>Từ địa phương thường gặp</h2>
+        <p>Một số từ model hay dùng khi chuyển sang giọng miền Trung.</p>
+      </div>
+      <ul class="vocab">
+        <li><b>ni</b><span>này, nay</span></li>
+        <li><b>rứa</b><span>vậy</span></li>
+        <li><b>chi</b><span>gì</span></li>
+        <li><b>mô</b><span>đâu, nào</span></li>
+        <li><b>răng</b><span>sao</span></li>
+        <li><b>mần</b><span>làm</span></li>
+        <li><b>chộ</b><span>thấy</span></li>
+        <li><b>nỏ</b><span>không</span></li>
+        <li><b>nớ</b><span>đó</span></li>
+        <li><b>tê</b><span>kia</span></li>
+        <li><b>hắn</b><span>nó</span></li>
+        <li><b>dừ, chừ</b><span>bây giờ</span></li>
+        <li><b>vô</b><span>vào</span></li>
+        <li><b>cấy</b><span>cái</span></li>
+        <li><b>hè</b><span>nhỉ</span></li>
+        <li><b>chơ</b><span>chứ</span></li>
+      </ul>
     </div>
   </section>
 
-  <section class="section" id="chung-chi">
+  <section class="section" id="luyen-nghe">
     <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">Đào tạo</span>
-        <h2>Chứng chỉ HR miền Trung</h2>
-        <p>Trước khi gửi, HR cần hiểu được phản hồi của nhân viên. Nghe hoặc đọc câu trả lời, chọn nghĩa đúng.</p>
+        <span class="eyebrow">Luyện nghe</span>
+        <h2>Hiểu phản hồi của nhân viên</h2>
+        <p>Nghe hoặc đọc câu trả lời bằng giọng miền Trung, chọn nghĩa đúng trong tiếng phổ thông.</p>
       </div>
       <div class="quiz-wrap">
         <div class="card quiz">
           <div class="cert-head">
-            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="9" r="6"/><path d="m8.5 14-1.5 8 5-3 5 3-1.5-8"/></svg></span>
-            <div><b>Bài thi sát hạch · 6 câu</b><span>Không giới hạn thời gian. Không giới hạn số lần thi lại.</span></div>
+            <span class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14v-2a9 9 0 0 1 18 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg></span>
+            <div><b>Bài luyện nghe · 6 câu</b><span>Không giới hạn thời gian, làm lại bao nhiêu lần cũng được.</span></div>
           </div>
           <div id="quiz"></div>
         </div>
@@ -555,80 +590,31 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
     </div>
   </section>
 
-  <section class="section alt" id="loi-da-biet">
+  <section class="section alt" id="gioi-han">
     <div class="container">
       <div class="sec-head">
-        <span class="eyebrow">Trạng thái sản phẩm</span>
-        <h2>Lỗi đã biết</h2>
-        <p>Chúng tôi minh bạch về mọi lỗi. Chúng tôi chỉ không sửa.</p>
+        <span class="eyebrow">Minh bạch</span>
+        <h2>Giới hạn hiện tại</h2>
+        <p>Những điều bạn nên biết trước khi dùng Giọng Quê HR.</p>
       </div>
       <div class="card log">
-        <div class="item"><span class="tag">#001 · Không sửa</span><div>
-          <p>Lời chào cuối thư <q>Thân,</q> được dịch thành <q>Xía,</q></p>
-          <p class="note">Đã xem xét. Phòng Nhân sự thấy hợp với nội dung email nên giữ nguyên.</p></div></div>
-        <div class="item"><span class="tag">#002 · Không sửa</span><div>
-          <p><q>Trân trọng,</q> thành <q>Hột trọng,</q> và <q>Trưởng nhóm</q> thành <q>Hột nhóm.</q></p>
-          <p class="note">Chưa ai hiểu "hột" nghĩa là gì, kể cả người miền Trung. Trưởng nhóm đã đồng ý đổi chức danh.</p></div></div>
-        <div class="item"><span class="tag">#003 · Không sửa</span><div>
-          <p><q>Làm thêm giờ cuối tuần</q> thành <q>mần thêm dừ cuối tuần.</q> Chữ "giờ" bị hiểu là "bây giờ".</p>
-          <p class="note">Nghĩa mới: làm thêm, ngay bây giờ. Sát thực tế hơn bản gốc.</p></div></div>
-        <div class="item"><span class="tag watch">#004 · Đang theo dõi</span><div>
-          <p><q>Sếp ơi, em xin nghỉ hôm nay nhé.</q> thành <q>Mưa ơi, em xin nghỉ hôm ni nhé.</q></p>
-          <p class="note">Ở miền Trung, xin nghỉ vì mưa có tỉ lệ được duyệt cao hơn xin sếp. Tính năng này chưa mở cho nhân viên.</p></div></div>
-        <div class="item"><span class="tag">#005 · Không sửa</span><div>
-          <p><q>Phòng Kế toán</q> được dịch thành <q>Phòngế toán.</q></p>
-          <p class="note">Phòng Kế toán đã đổi tên thành Phòng Tài chính để tránh lỗi. Đây là cách sửa lỗi ít tốn kém nhất.</p></div></div>
-        <div class="item"><span class="tag watch">#006 · Đang theo dõi</span><div>
-          <p><q>Từ thứ Hai tuần sau, em sẽ báo cáo trực tiếp cho AI.</q> thành <q>Mai mốt Hai tuần sau, em sẽ báo cáo trực tiếp cho AI.</q></p>
-          <p class="note">Nhân viên không biết chính xác khi nào bắt đầu báo cáo cho AI. AI cũng không biết.</p></div></div>
+        <div class="item"><span class="tag">Phạm vi</span><div>
+          <p>Hiện chỉ hỗ trợ giọng miền Trung.</p>
+          <p class="note">Dữ liệu gộp chung Nghệ Tĩnh, Huế và Quảng, nên một email có thể lẫn từ của nhiều vùng, ví dụ <q>chộ</q> kiểu Nghệ và <q>rứa</q> kiểu Huế.</p></div></div>
+        <div class="item"><span class="tag watch">Độ chính xác</span><div>
+          <p>Model đôi khi đổi sai một số từ, nhất là lời chào và ký tên cuối thư.</p>
+          <p class="note">Ví dụ <q>Thân,</q> có thể bị đổi thành <q>Xía,</q>. Hãy xem lại các chữ tô vàng trước khi gửi.</p></div></div>
+        <div class="item"><span class="tag">Voice note</span><div>
+          <p>Voice note hiện chỉ có cho các email mẫu.</p>
+          <p class="note">Mô hình giọng đọc chạy bằng Python, chưa chạy được trong trình duyệt.</p></div></div>
+        <div class="item"><span class="tag">Giấy phép</span><div>
+          <p>Chỉ dùng cho mục đích phi thương mại.</p>
+          <p class="note">Bộ dữ liệu huấn luyện ViDia2Std được phát hành theo giấy phép CC BY-NC 4.0.</p></div></div>
       </div>
     </div>
   </section>
 
-  <section class="section" id="bang-gia">
-    <div class="container">
-      <div class="sec-head">
-        <span class="eyebrow">Bảng giá</span>
-        <h2>Miễn phí cho miền Trung. Các miền khác, mời liên hệ.</h2>
-        <p>Tính phí theo số nhân viên nhận email. Con số này thường giảm sau mỗi kỳ thanh toán.</p>
-      </div>
-      <div class="pricing">
-        <div class="card plan">
-          <h3>Miễn phí</h3>
-          <div class="price">0 ₫ <small>/ nhân viên được thông báo</small></div>
-          <p class="desc">Cho phòng Nhân sự mới bắt đầu tái cấu trúc.</p>
-          <a class="btn sec" href="#demo">Dùng ngay, không cần đăng ký</a>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Trung (Nghệ Tĩnh, Huế và Quảng trộn sẵn)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>9 mẫu email tin xấu soạn sẵn</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note Quang Sơn cho email mẫu</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chỉ số thông cảm tự chấm</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chứng chỉ HR miền Trung</span></li>
-            <li class="off"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 12h12"/></svg><span>Giọng miền Bắc, miền Nam</span></li>
-          </ul>
-        </div>
-        <div class="card plan feat">
-          <h3>Enterprise <span class="pill">Phổ biến</span></h3>
-          <div class="price">Liên hệ</div>
-          <p class="desc">Cho tập đoàn có nhân viên ở cả ba miền và kế hoạch cho cả ba miền.</p>
-          <button class="btn" id="sales" type="button">Liên hệ kinh doanh</button>
-          <p class="sales-note" id="salesNote" aria-live="polite"></p>
-          <p class="sub-h">Mọi thứ trong gói Miễn phí, cộng thêm:</p>
-          <ul>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Bắc</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Nam</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note cho email tự soạn</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Gửi hàng loạt, cùng lúc 17:00 thứ Sáu</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chuyên viên hỗ trợ riêng, trong thời hạn hợp đồng của chuyên viên</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Cam kết SLA: không sửa lỗi #001</span></li>
-          </ul>
-        </div>
-      </div>
-      <p class="price-fn">Giá chưa gồm VAT. Gói Miễn phí miễn phí vĩnh viễn, hoặc đến khi có vòng gọi vốn tiếp theo.</p>
-    </div>
-  </section>
-
-  <section class="section alt" id="faq">
+  <section class="section" id="faq">
     <div class="container">
       <div class="sec-head">
         <span class="eyebrow">Hỏi đáp</span>
@@ -636,39 +622,39 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
       </div>
       <div class="faq">
         <details>
-          <summary>Nhân viên của tôi không phải người miền Trung thì sao?</summary>
-          <p>Họ vẫn hiểu được phần lớn email. Phần không hiểu thường là phần tin xấu, nên cũng không sao.</p>
+          <summary>Nội dung email có bị gửi lên máy chủ không?</summary>
+          <p>Không. Model chạy trong trình duyệt của bạn, chữ bạn gõ không được gửi đi đâu. Trang chỉ tải model về máy ở lần mở đầu tiên.</p>
         </details>
         <details>
-          <summary>Nội dung email có bị gửi lên máy chủ không?</summary>
-          <p>Không. Model chạy trong trình duyệt của bạn, chữ bạn gõ không đi đâu cả. Chúng tôi cũng không có máy chủ: đội vận hành đã được tinh gọn từ quý trước.</p>
+          <summary>Nhân viên không phải người miền Trung có đọc hiểu được không?</summary>
+          <p>Phần lớn từ ngữ vẫn giữ nguyên, các từ địa phương phổ biến như <q>chi</q>, <q>ni</q>, <q>rứa</q> đều dễ đoán. Mỗi chữ đã đổi đều có chú nghĩa để tra cứu.</p>
         </details>
         <details>
           <summary>Model có dịch sai không?</summary>
-          <p>Có. Danh sách đầy đủ nằm ở mục Lỗi đã biết. Phòng Nhân sự đánh giá phần lớn lỗi là chấp nhận được, một số lỗi còn được đánh giá cao hơn bản gốc.</p>
+          <p>Có thể. Model nhỏ để chạy được trên trình duyệt nên đôi khi đổi sai từ. Hãy xem lại các chữ tô vàng trước khi gửi, và xem mục Giới hạn hiện tại.</p>
         </details>
         <details>
           <summary>Khi nào có giọng miền Bắc và miền Nam?</summary>
-          <p>Đã có trong gói Enterprise. Vui lòng liên hệ bộ phận kinh doanh.</p>
+          <p>Bộ dữ liệu hiện có 7.197 câu miền Trung, nhưng chỉ 2.915 câu miền Nam và 758 câu miền Bắc. Hai giọng này sẽ được bổ sung khi có đủ dữ liệu để đạt chất lượng tương đương.</p>
         </details>
         <details>
-          <summary>Vì sao email luôn được gửi lúc 17:00 thứ Sáu?</summary>
-          <p>Đây là khung giờ nhân viên có trọn hai ngày cuối tuần để thông cảm.</p>
+          <summary>Có voice note cho email tự soạn không?</summary>
+          <p>Chưa. Voice note hiện được tạo sẵn cho các email mẫu, vì mô hình giọng đọc chưa chạy được trên trình duyệt.</p>
         </details>
         <details>
-          <summary>Giọng Quê HR có thay thế được phòng Nhân sự không?</summary>
-          <p>Chưa. Lộ trình sản phẩm năm sau đang được phòng Nhân sự xem xét.</p>
+          <summary>Mã nguồn ở đâu?</summary>
+          <p>Toàn bộ mã nguồn nằm tại <a href="https://github.com/harry-brogrammer/giong-que-hr" rel="noopener">github.com/harry-brogrammer/giong-que-hr</a>.</p>
         </details>
       </div>
     </div>
   </section>
 
-  <section class="section cta-band" style="padding-top: 96px">
+  <section class="section cta-band" style="padding-top: 24px">
     <div class="container">
       <div class="cta-box">
         <span class="eyebrow" style="color: var(--accent)">Bắt đầu trong 30 giây</span>
-        <h2>Tin xấu vẫn là tin xấu. Nhưng giờ nghe thân thương hơn.</h2>
-        <p>Chọn một mẫu email, bấm Bản địa hoá, lên lịch 17:00 thứ Sáu. Phần còn lại để giọng quê lo.</p>
+        <h2>Thử với email của chính bạn</h2>
+        <p>Chọn một mẫu hoặc dán email của bạn vào, bấm Bản địa hoá và xem kết quả ngay trên trình duyệt.</p>
         <a class="btn" href="#demo">Soạn email đầu tiên
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
       </div>
@@ -684,40 +670,39 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           <span class="mk"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z"/><path d="M8.5 12h.01M12 12h.01M15.5 12h.01"/></svg></span>
           <span class="word">Giọng Quê <b>HR</b></span>
         </a>
-        <p>Bản địa hoá tin xấu cho phòng Nhân sự Việt Nam.</p>
+        <p>Chuyển thông báo nội bộ sang giọng địa phương, ngay trên trình duyệt.</p>
       </div>
       <div class="foot-col">
         <h4>Sản phẩm</h4>
         <ul>
-          <li><a href="#demo">Soạn thư</a></li>
+          <li><a href="#demo">Dùng thử</a></li>
           <li><a href="#tinh-nang">Tính năng</a></li>
-          <li><a href="#bang-gia">Bảng giá</a></li>
+          <li><a href="#cong-nghe">Công nghệ</a></li>
         </ul>
       </div>
       <div class="foot-col">
         <h4>Tài nguyên</h4>
         <ul>
-          <li><a href="#chung-chi">Chứng chỉ HR</a></li>
-          <li><a href="#loi-da-biet">Lỗi đã biết</a></li>
-          <li><a href="#faq">Hỏi đáp</a></li>
+          <li><a href="#luyen-nghe">Luyện nghe</a></li>
+          <li><a href="#gioi-han">Giới hạn hiện tại</a></li>
+          <li><a href="https://github.com/harry-brogrammer/giong-que-hr" rel="noopener">Mã nguồn</a></li>
         </ul>
       </div>
       <div class="foot-col">
-        <h4>Công ty</h4>
+        <h4>Taolao Lab</h4>
         <ul>
-          <li><a href="#khach-hang">Khách hàng</a></li>
-          <li class="dim">Tuyển dụng (tạm dừng)</li>
-          <li class="dim">Đội ngũ (đang cập nhật)</li>
+          <li><a href="/">Trang chủ</a></li>
+          <li><a href="/cho-viet/">Chợ Việt</a></li>
+          <li><a href="https://www.facebook.com/profile.php?id=61596450370450" rel="noopener">Facebook</a></li>
         </ul>
       </div>
     </div>
     <div class="fine">
-      <p><sup>*</sup> Chưa có nghiên cứu nào chứng minh. Cũng chưa có nghiên cứu nào bác bỏ.</p>
-      <p>"Miền Trung" trong dữ liệu gộp cả Nghệ Tĩnh, Huế và Quảng, nên máy có thể nói "chộ" kiểu Nghệ và "rứa" kiểu Huế trong cùng một email. Dữ liệu: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a>; chữ bạn gõ không gửi đi đâu. Giọng đọc: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Công ty, khách hàng và chỉ số trên trang đều là hư cấu. Một sản phẩm châm biếm của Harry Truong.</p>
+      <p>Dữ liệu: <a href="https://huggingface.co/datasets/Biu3010/ViDia2Std" rel="noopener">ViDia2Std</a> (CC BY-NC 4.0). Model: bản Lite thu nhỏ từ ViT5, chạy bằng <a href="https://onnxruntime.ai/docs/tutorials/web/" rel="noopener">ONNX Runtime Web</a>. Giọng đọc: Quang Sơn của <a href="https://github.com/pnnbao97/VieNeu-TTS" rel="noopener">VieNeu-TTS</a> (Apache 2.0). Địa chỉ email trong bản xem trước chỉ là ví dụ.</p>
     </div>
     <div class="foot-bottom">
-      <span>© 2026 Giọng Quê HR. Không phải công ty thật.</span>
-      <span>Làm tại miền Trung, chạy trên máy bạn.</span>
+      <span>© 2026 Giọng Quê HR. Một sản phẩm của <a href="/">Taolao Lab</a>.</span>
+      <span>Chạy trên máy bạn.</span>
     </div>
   </div>
 </footer>
@@ -729,9 +714,6 @@ document.getElementById("theme").addEventListener("click", () => {
   const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
   root.dataset.theme = dark ? "light" : "dark";
   try { localStorage.setItem("gq-theme", root.dataset.theme); } catch (e) {}
-});
-document.getElementById("sales").addEventListener("click", () => {
-  document.getElementById("salesNote").textContent = "Bộ phận kinh doanh đã được tinh gọn trong đợt vừa rồi. Yêu cầu của bạn đã được chuyển cho phòng Nhân sự.";
 });
 </script>
 
@@ -745,90 +727,59 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">"
 // Email mẫu. Mỗi dòng: [câu phổ thông, đầu ra của model Lite]. Hiện ngay khi model còn đang tải;
 // dòng người dùng sửa thì model dịch lại trên trình duyệt.
 const TEMPLATES = {
-  "Cho nghỉ việc": [
-    ["Thông báo về việc chấm dứt hợp đồng lao động", "Thông báo về việc chấm dứt hợp đồng lao động."],
-    ["Chào em,", "Chào em,"],
-    ["Công ty rất tiếc phải thông báo với em một tin không vui.", "Công ty rất tiếc phải thông báo với em một tin không bui."],
-    ["Do tình hình kinh doanh năm nay khó khăn, vị trí của em sẽ không còn nữa kể từ ngày mai.", "Do tình hình kinh doanh năm ni khó khăn, vị trí của em sẽ không còn nựa kể từ ngày mai."],
-    ["Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi.", "Em không làm chi sai cả, chỉ là công ty đã có AI làm việc ni rồi."],
-    ["Em cứ thu dọn đồ đạc, không ai vội đâu.", "Em cứ thu dọn đồ đạc, không ai vội mô."],
-    ["Em đừng mang chuyện này về kể với bố mẹ nhé.", "Em đừng mang chuyện ni về kể với bố mẹ nha."],
-    ["Thân,", "Xía,"],
-    ["Phòng Nhân sự", "Phòng Nhân sự"]],
-  "Không có thưởng Tết": [
+  "Thông báo lương": [
+    ["Về việc chi trả lương tháng này", "Về việc chi trả lương tháng ni."],
+    ["Chào cả nhà,", "Chào cả nhà,"],
+    ["Lương tháng này sẽ về muộn một chút, mọi người đừng lo gì nhé.", "Lương tháng ni sẽ về muộn chút, mọi người đừng lo chi nghe."],
+    ["Trong lúc chờ, mọi người cứ làm việc bình thường nhé.", "Trong lúc chờ, mọi người cứ làm việc bình thường nha."],
+    ["Phòng Tài chính", "Phòng Tài chính."]],
+  "Thưởng Tết": [
     ["Về chính sách thưởng Tết năm nay", "Về chính sách thưởng Tết năm ni"],
     ["Chào cả nhà,", "Chào cả nhà,"],
     ["Năm nay ai cũng vất vả, anh biết chứ.", "Năm ni ai cũng vất vả, anh biết chơ."],
     ["Nhưng mà thưởng Tết thì năm nay không có đâu.", "Nhưng mà thưởng Tết thì năm ni không có mô."],
-    ["Thay vào đó, mỗi người sẽ nhận được một lời cảm ơn chân thành từ ban giám đốc.", "Thay vào đó, mỗi người sẽ nhận được một lời cảm ơn chân thành từ ban giám đốc."],
     ["Mọi người về quê ăn Tết vui vẻ, đừng nghĩ gì nhiều nhé.", "Mọi người về quê ăn Tết vui vẻ, đừng nghĩ chi nhiều nhé."],
     ["Cả nhà thấy vậy có được không nhỉ?", "Cả nhà chộ rứa có được không hè?"],
-    ["Trân trọng,", "Hột trọng,"],
     ["Ban Giám đốc", "Ban Giám đốc."]],
   "Làm thêm cuối tuần": [
     ["Về việc làm thêm giờ cuối tuần này", "Về việc mần thêm dừ cuối tuần ni."],
     ["Chào team,", "Chào team,"],
     ["Khách hàng muốn sửa lại toàn bộ giao diện trước thứ Hai.", "Khách hàng muốn sửa lại toàn bộ giao diện trước thứ Hai."],
     ["Vậy nên cuối tuần này mọi người lên công ty làm thêm nhé.", "Rứa nên cuối tuần ni mọi người lên công ty làm thêm nhé."],
-    ["Công ty sẽ lo cơm trưa, còn tiền làm thêm thì mình tính sau.", "Công ty sẽ lo cơm trưa, còn tiền mần thêm thì mình tính sau."],
-    ["Ai không đi được thì nhắn riêng cho anh biết lý do là gì.", "Ai nỏ đi được thì nhắn riêng cho anh biết lý do là chi."],
-    ["Thân,", "Xía,"],
-    ["Trưởng nhóm", "Hột nhóm."]],
-  "Từ chối tăng lương": [
+    ["Ai không đi được thì nhắn riêng cho anh biết lý do là gì.", "Ai nỏ đi được thì nhắn riêng cho anh biết lý do là chi."]],
+  "Mời họp 1-1": [
+    ["Mời họp nhanh 15 phút", "Mời họp nhanh 15 phút"],
+    ["Chào em,", "Chào em,"],
+    ["Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé.", "Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé."],
+    ["Không có gì đâu, em đừng lo.", "Nỏ có chi mô, em đừng lo."],
+    ["Có gì không hiểu thì em cứ hỏi lại anh nhé.", "Có chi không hiểu thì em cứ hỏi lại anh hi."],
+    ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
+  "Phản hồi tăng lương": [
     ["Phản hồi về đề xuất tăng lương của em", "Phản hồi về đề xuất tăng lương của em."],
     ["Chào em,", "Chào em,"],
     ["Anh đã đọc kỹ đề xuất của em rồi.", "Anh đã đọc kỹ đề xuất của em rồi."],
     ["Em làm việc rất tốt, cả team ai cũng thấy vậy.", "Em làm việc rất tốt, cả team ai cũng thấy rứa."],
     ["Nhưng ngân sách năm nay không còn nữa, nên chưa tăng lương được.", "Nhưng ngân sách năm ni không còn nựa, nên chưa tăng lương được."],
-    ["Sao em lại hỏi chuyện này vào lúc này?", "Răng em lại hỏi chuyện ni vô lúc ni?"],
     ["Năm sau mình xem lại nhé, giờ em cứ cố gắng thêm đi.", "Năm sau mình coi lại hi, dừ em cứ cố gắng thêm đi."],
-    ["Thân,", "Xía,"],
     ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
-  "Họp 1-1 chiều thứ Sáu": [
-    ["Mời họp nhanh 15 phút", "Mời họp nhanh 15 phút"],
-    ["Chào em,", "Chào em,"],
-    ["Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé.", "Chiều thứ Sáu lúc 5 giờ em qua phòng họp số 3 gặp anh và chị nhân sự nhé."],
-    ["Không có gì đâu, em đừng lo.", "Nỏ có chi mô, em đừng lo."],
-    ["Nhớ mang theo laptop và thẻ nhân viên.", "Nhớ đem theo laptop và thẻ nhân viên."],
-    ["Có gì không hiểu thì em cứ hỏi lại anh nhé.", "Có chi không hiểu thì em cứ hỏi lại anh hi."],
-    ["Thân,", "Xía,"],
-    ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
-  "Chậm lương": [
-    ["Về việc chi trả lương tháng này", "Về việc chi trả lương tháng ni."],
-    ["Chào cả nhà,", "Chào cả nhà,"],
-    ["Lương tháng này sẽ về muộn một chút, mọi người đừng lo gì nhé.", "Lương tháng ni sẽ về muộn chút, mọi người đừng lo chi nghe."],
-    ["Công ty vẫn đang chờ khách hàng thanh toán, khách hàng thì đang chờ công ty làm xong.", "Công ty vẫn đang chờ khách hàng thanh toán, khách hàng thì đang chờ công ty làm xong."],
-    ["Khách hàng nói là sắp trả rồi, công ty cũng nói với mọi người như vậy.", "Khách hàng nói là sắp trả rồi, công ty cũng nói với mọi người như rứa."],
-    ["Trong lúc chờ, mọi người cứ làm việc bình thường nhé.", "Trong lúc chờ, mọi người cứ làm việc bình thường nha."],
-    ["Thân,", "Xía,"],
-    ["Phòng Tài chính", "Phòng Tài chính."]],
-  "Báo cáo cho AI": [
-    ["Thay đổi cơ cấu báo cáo từ tuần sau", "Thay đổi cơ cấu báo cáo từ tuần sau"],
-    ["Chào em,", "Chào em,"],
-    ["Từ tuần sau, em sẽ báo cáo trực tiếp cho AI.", "Từ tuần sau, em sẽ báo cáo trực tiếp cho AI."],
-    ["Nó làm việc cả ngày lẫn đêm, không cần nghỉ, nên em cứ gửi báo cáo lúc nào cũng được.", "Hắn làm việc cả ngày lẫn đêm, không cần nghỉ, nên em cứ gửi báo cáo lúc mô cũng được."],
-    ["Nếu AI giao việc gì không hợp lý, em cứ phản hồi lại cho nó.", "Nếu AI giao việc chi không hợp lý, em cứ phản hồi lại cho hắn."],
-    ["Nó sẽ xin lỗi rồi giao lại đúng việc đó.", "Hắn sẽ xin lỗi rồi giao lại đúng việc nớ."],
-    ["Thân,", "Xía,"],
-    ["Phòng Nhân sự", "Phòng Nhân sự"]],
-  "Đánh giá không đạt": [
+  "Kết quả đánh giá": [
     ["Kết quả đánh giá hiệu suất năm nay", "Kết quả đánh giá hiệu suất năm ni"],
     ["Chào em,", "Chào em,"],
     ["Năm nay em đã làm việc rất chăm chỉ, ai cũng thấy vậy.", "Năm ni em đã làm việc rất chăm chỉ, ai cũng chộ rứa."],
     ["Tuy nhiên kết quả đánh giá của em vẫn chưa đạt.", "Tuy nhiên kết quả đánh giá của em vẫn chưa đạt."],
-    ["Không phải em làm sai gì, chỉ là chưa đủ.", "Không phải em mần sai chi, chỉ là chưa đủ."],
-    ["Chưa đủ cái gì thì công ty cũng đang tìm hiểu thêm.", "Chưa đủ cấy chi thì công ty cũng đang tìm hiểu thêm."],
-    ["Thân,", "Xía,"],
     ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
-  "Lên văn phòng 5 ngày": [
+  "Làm việc tại văn phòng": [
     ["Về việc làm việc tại văn phòng 5 ngày mỗi tuần", "Về việc làm việc tại văn phòng 5 ngày mỗi tuần."],
     ["Chào cả nhà,", "Chào cả nhà,"],
     ["Từ tháng sau, mọi người lên văn phòng làm đủ 5 ngày nhé, không có ngoại lệ đâu.", "Từ tháng sau, mọi người lên văn phòng làm đủ 5 ngày nhé, không có ngoại lệ mô."],
-    ["Công ty thấy mọi người làm ở nhà tốt quá, nên không yên tâm chút nào.", "Công ty thấy mọi người làm ở nhà tốt quá, nên không yên tâm chút mô."],
     ["Chỗ gửi xe đã kín, mọi người chịu khó gửi ở bên kia đường nhé.", "Chỗ gửi xe đạ kín, mọi người chịu khó gửi ở bên tê đường nghe."],
-    ["Ai không đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rồi để đó.", "Ai nỏ đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rồi để đó."],
-    ["Trân trọng,", "Hột trọng,"],
     ["Ban Giám đốc", "Ban Giám đốc."]],
+  "Chấm dứt hợp đồng": [
+    ["Thông báo về việc chấm dứt hợp đồng lao động", "Thông báo về việc chấm dứt hợp đồng lao động."],
+    ["Chào em,", "Chào em,"],
+    ["Do tình hình kinh doanh năm nay khó khăn, vị trí của em sẽ không còn nữa kể từ ngày mai.", "Do tình hình kinh doanh năm ni khó khăn, vị trí của em sẽ không còn nựa kể từ ngày mai."],
+    ["Em cứ thu dọn đồ đạc, không ai vội đâu.", "Em cứ thu dọn đồ đạc, không ai vội mô."],
+    ["Phòng Nhân sự", "Phòng Nhân sự"]],
 };
 const CACHE = new Map(Object.values(TEMPLATES).flat());
 
@@ -837,8 +788,8 @@ const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / 
   "mần": "làm", "nựa": "nữa", mi: "mày", "cấy": "cái", "chộ": "thấy", "nớ": "đó", tau: "tao", ri: "thế này", o: "cô", "hắn": "nó",
   "gấy": "gái", "tề": "kìa", "nác": "nước", "mệ": "bà", "túi": "tối", "trốc": "đầu", "vô": "vào", "bơ": "nên", "sèm": "thèm",
   "mướt": "ướt", "dừ": "giờ (bây giờ)", "chừ": "giờ (bây giờ)", "nỏ": "không", "ả": "cô ấy", "cổ": "cô ấy", "ổng": "ông ấy",
-  "bả": "bà ấy", "lạo": "ông ấy", "đó": "đấy", "tê": "kia", "hi": "nhé", "nha": "nhé", "coi": "xem", "đem": "mang", "bui": "vui (?)",
-  "xía": "thân (?)", "đạ": "đã", "nghe": "nhé", "hột": "trân / trưởng (?)", "rọng": "ruộng" };
+  "bả": "bà ấy", "lạo": "ông ấy", "đó": "đấy", "tê": "kia", "hi": "nhé", "nha": "nhé", "coi": "xem", "đem": "mang",
+  "đạ": "đã", "nghe": "nhé", "rọng": "ruộng" };
 
 // Giọng đọc làm sẵn (scripts/tts_mientrung.py): câu → file m4a
 let AUDIO = {};
@@ -879,13 +830,13 @@ function diff(src, out) {
     if (keep[k] || !b[k]) return esc(t);
     changed++;
     const g = GLOSS[b[k]];
-    return `<mark tabindex="0" title="${g ? `${esc(b[k])} = ${esc(g)}` : "máy tự nghĩ ra"}">${esc(t)}</mark>`;
+    return `<mark tabindex="0" title="${g ? `${esc(b[k])} = ${esc(g)}` : "từ đã được model thay đổi"}">${esc(t)}</mark>`;
   }).join(" ");
   return { html, changed, total: toks.length };
 }
 
 // Mẫu email
-let active = "Cho nghỉ việc";
+let active = "Thông báo lương";
 function loadTemplate(name) {
   active = name;
   const t = TEMPLATES[name];
@@ -937,8 +888,8 @@ async function localize() {
     lines = outs.filter(Boolean);
     const pct = total ? changed / total : 0;
     $("sWords").textContent = changed;
-    $("sEmp").textContent = `${Math.min(97, Math.round(58 + pct * 160))}%`;
-    $("sSue").textContent = `${Math.max(3, Math.round(41 - pct * 150))}%`;
+    $("sTotal").textContent = total;
+    $("sPct").textContent = `${Math.round(pct * 100)}%`;
   } catch (err) {
     $("pBody").textContent = `Lỗi: ${err.message || err}`;
   }
@@ -949,34 +900,19 @@ async function localize() {
 }
 $("go").addEventListener("click", localize);
 
-// Khách hàng nói gì (câu miền Trung là đầu ra của model; câu không có nghĩa đi kèm là tiếng phổ thông)
-const QUOTES = [
-  ["Tui nhận email ni mà không giận được, răng mà giận được.", "Tôi nhận email này mà không giận được, sao mà giận được.",
-    "Cựu nhân viên", "nghỉ việc từ thứ Sáu tuần trước"],
-  ["Nhân viên đọc xong còn cảm ơn công ty, tui chộ lạ quá.", "Nhân viên đọc xong còn cảm ơn công ty, tôi thấy lạ quá.",
-    "Trưởng phòng Nhân sự", "Công ty TNHH Giải Pháp Số Toàn Cầu, 12 nhân sự (trước đây 40)"],
-  ["Chi phí nhân sự năm nay giảm 70%. Tôi không chắc bao nhiêu phần trăm trong đó là nhờ phần mềm.", "",
-    "Giám đốc Tài chính", "Tối Ưu Group, đã dùng gói Enterprise cho cả ba miền"],
-];
-const initials = (s) => s.split(/\s+/).slice(0, 2).map((w) => w[0]).join("").toUpperCase();
-$("quotes").innerHTML = QUOTES.map(([say, tr, who, org]) =>
-  `<figure class="card quote"><div style="display:grid;gap:12px"><span class="stars" aria-label="5 trên 5 sao">★★★★★</span>
-   <p class="say">“${esc(say)}”</p>${tr ? `<p class="tr">Nghĩa: ${esc(tr)}</p>` : ""}</div>
-   <figcaption class="who"><span class="av" aria-hidden="true">${esc(initials(who))}</span><span><b>${esc(who)}</b>${esc(org)}</span></figcaption></figure>`).join("");
-
-// Chứng chỉ HR: phản hồi của nhân viên (đầu ra của model), chọn nghĩa đúng
+// Luyện nghe: phản hồi của nhân viên bằng giọng miền Trung, chọn nghĩa đúng
 const QUIZ = [
-  ["Răng lại ri?", ["Răng lại đau rồi à?", "Sao lại thế này?", "Lại đây đi."], 1],
-  ["Tui có làm chi sai mô?", ["Tôi có làm gì sai đâu?", "Tôi làm sai chi nhánh nào à?", "Tôi làm sai mô hình à?"], 0],
-  ["Rứa còn tiền lương tháng ni thì răng?", ["Rửa tiền tháng này thì sao?", "Còn cái răng thì tháng này mới nhổ?", "Vậy còn tiền lương tháng này thì sao?"], 2],
-  ["Ổng nói thật hay nói đùa rứa?", ["Ông ấy nói thật hay nói đùa vậy?", "Ống nước bị rò thật à?", "Ông ấy nói thật là đi rửa bát à?"], 0],
-  ["Không có chi mô, tui về quê mần rọng.", ["Không sao, tôi về quê làm rạp đám cưới.", "Không có gì đâu, tôi về quê làm ruộng.", "Không có chi phí về quê à?"], 1],
-  ["Túi ni ăn chi đây?", ["Túi này đựng gì đây?", "Tuổi này ăn gì cho khoẻ?", "Tối nay ăn gì đây?"], 2],
+  ["Răng lại ri?", ["Sao lại đến đây?", "Sao lại thế này?", "Lại đây đi."], 1],
+  ["Tui có làm chi sai mô?", ["Tôi có làm gì sai đâu?", "Tôi phải làm gì bây giờ?", "Tôi làm sai ở chỗ nào?"], 0],
+  ["Rứa còn tiền lương tháng ni thì răng?", ["Vậy lương tháng này đã trả chưa?", "Lương tháng này được bao nhiêu?", "Vậy còn tiền lương tháng này thì sao?"], 2],
+  ["Ổng nói thật hay nói đùa rứa?", ["Ông ấy nói thật hay nói đùa vậy?", "Ông ấy nói thật với ai vậy?", "Ông ấy có hay nói đùa không?"], 0],
+  ["Không có chi mô, tui về quê mần rọng.", ["Không sao đâu, tôi về quê nghỉ ngơi.", "Không có gì đâu, tôi về quê làm ruộng.", "Không có ai ở quê làm ruộng cả."], 1],
+  ["Túi ni ăn chi đây?", ["Trưa nay ăn ở đâu?", "Túi này đựng gì đây?", "Tối nay ăn gì đây?"], 2],
 ];
 const RESULT = [
-  [0, "Chưa đủ điều kiện.", "Vui lòng gửi email bằng tiếng Anh như các công ty khác."],
-  [3, "Được phép gửi,", "nhưng phải cc trưởng phòng."],
-  [6, "Bạn đủ điều kiện làm HR miền Trung.", "Phòng Nhân sự sẽ liên hệ bạn vào chiều thứ Sáu, lúc 5 giờ."],
+  [0, "Cần luyện thêm.", "Hãy thử lại và để ý các từ như răng, chi, mô, rứa."],
+  [3, "Khá tốt.", "Bạn đã nắm được phần lớn từ địa phương thường gặp."],
+  [6, "Xuất sắc.", "Bạn hiểu trọn vẹn cả 6 câu trả lời bằng giọng miền Trung."],
 ];
 let qi = 0, score = 0, answered = false;
 const speakerIcon = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/></svg>`;
@@ -992,7 +928,7 @@ function quizRender() {
   }
   const [line, opts, right] = QUIZ[qi];
   answered = false;
-  box.innerHTML = `<div class="q">${prog(qi)}<div class="qhead"><span class="eyebrow">Câu ${qi + 1}/${QUIZ.length} · Nhân viên trả lời</span>
+  box.innerHTML = `<div class="q">${prog(qi)}<div class="qhead"><span class="eyebrow">Câu ${qi + 1}/${QUIZ.length} · Nhân viên phản hồi</span>
       ${AUDIO[line] ? `<button class="ghost" id="qPlay" type="button">${speakerIcon}<span>Nghe</span></button>` : ""}</div>
     <p class="speech">${esc(line)}</p>
     <div class="opts">${opts.map((o, k) => `<button type="button" data-k="${k}">${esc(o)}</button>`).join("")}</div>
