@@ -575,6 +575,12 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
         <div class="item"><span class="tag watch">#004 · Đang theo dõi</span><div>
           <p><q>Sếp ơi, em xin nghỉ hôm nay nhé.</q> thành <q>Mưa ơi, em xin nghỉ hôm ni nhé.</q></p>
           <p class="note">Ở miền Trung, xin nghỉ vì mưa có tỉ lệ được duyệt cao hơn xin sếp. Tính năng này chưa mở cho nhân viên.</p></div></div>
+        <div class="item"><span class="tag">#005 · Không sửa</span><div>
+          <p><q>Phòng Kế toán</q> được dịch thành <q>Phòngế toán.</q></p>
+          <p class="note">Phòng Kế toán đã đổi tên thành Phòng Tài chính để tránh lỗi. Đây là cách sửa lỗi ít tốn kém nhất.</p></div></div>
+        <div class="item"><span class="tag watch">#006 · Đang theo dõi</span><div>
+          <p><q>Từ thứ Hai tuần sau, em sẽ báo cáo trực tiếp cho AI.</q> thành <q>Mai mốt Hai tuần sau, em sẽ báo cáo trực tiếp cho AI.</q></p>
+          <p class="note">Nhân viên không biết chính xác khi nào bắt đầu báo cáo cho AI. AI cũng không biết.</p></div></div>
       </div>
     </div>
   </section>
@@ -594,7 +600,7 @@ footer { border-top: 1px solid var(--line); background: var(--bg-2); padding: 56
           <a class="btn sec" href="#demo">Dùng ngay, không cần đăng ký</a>
           <ul>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Giọng miền Trung (Nghệ Tĩnh, Huế và Quảng trộn sẵn)</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>5 mẫu email tin xấu soạn sẵn</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>9 mẫu email tin xấu soạn sẵn</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Voice note Quang Sơn cho email mẫu</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chỉ số thông cảm tự chấm</span></li>
             <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Chứng chỉ HR miền Trung</span></li>
@@ -787,6 +793,42 @@ const TEMPLATES = {
     ["Có gì không hiểu thì em cứ hỏi lại anh nhé.", "Có chi không hiểu thì em cứ hỏi lại anh hi."],
     ["Thân,", "Xía,"],
     ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
+  "Chậm lương": [
+    ["Về việc chi trả lương tháng này", "Về việc chi trả lương tháng ni."],
+    ["Chào cả nhà,", "Chào cả nhà,"],
+    ["Lương tháng này sẽ về muộn một chút, mọi người đừng lo gì nhé.", "Lương tháng ni sẽ về muộn chút, mọi người đừng lo chi nghe."],
+    ["Công ty vẫn đang chờ khách hàng thanh toán, khách hàng thì đang chờ công ty làm xong.", "Công ty vẫn đang chờ khách hàng thanh toán, khách hàng thì đang chờ công ty làm xong."],
+    ["Khách hàng nói là sắp trả rồi, công ty cũng nói với mọi người như vậy.", "Khách hàng nói là sắp trả rồi, công ty cũng nói với mọi người như rứa."],
+    ["Trong lúc chờ, mọi người cứ làm việc bình thường nhé.", "Trong lúc chờ, mọi người cứ làm việc bình thường nha."],
+    ["Thân,", "Xía,"],
+    ["Phòng Tài chính", "Phòng Tài chính."]],
+  "Báo cáo cho AI": [
+    ["Thay đổi cơ cấu báo cáo từ tuần sau", "Thay đổi cơ cấu báo cáo từ tuần sau"],
+    ["Chào em,", "Chào em,"],
+    ["Từ tuần sau, em sẽ báo cáo trực tiếp cho AI.", "Từ tuần sau, em sẽ báo cáo trực tiếp cho AI."],
+    ["Nó làm việc cả ngày lẫn đêm, không cần nghỉ, nên em cứ gửi báo cáo lúc nào cũng được.", "Hắn làm việc cả ngày lẫn đêm, không cần nghỉ, nên em cứ gửi báo cáo lúc mô cũng được."],
+    ["Nếu AI giao việc gì không hợp lý, em cứ phản hồi lại cho nó.", "Nếu AI giao việc chi không hợp lý, em cứ phản hồi lại cho hắn."],
+    ["Nó sẽ xin lỗi rồi giao lại đúng việc đó.", "Hắn sẽ xin lỗi rồi giao lại đúng việc nớ."],
+    ["Thân,", "Xía,"],
+    ["Phòng Nhân sự", "Phòng Nhân sự"]],
+  "Đánh giá không đạt": [
+    ["Kết quả đánh giá hiệu suất năm nay", "Kết quả đánh giá hiệu suất năm ni"],
+    ["Chào em,", "Chào em,"],
+    ["Năm nay em đã làm việc rất chăm chỉ, ai cũng thấy vậy.", "Năm ni em đã làm việc rất chăm chỉ, ai cũng chộ rứa."],
+    ["Tuy nhiên kết quả đánh giá của em vẫn chưa đạt.", "Tuy nhiên kết quả đánh giá của em vẫn chưa đạt."],
+    ["Không phải em làm sai gì, chỉ là chưa đủ.", "Không phải em mần sai chi, chỉ là chưa đủ."],
+    ["Chưa đủ cái gì thì công ty cũng đang tìm hiểu thêm.", "Chưa đủ cấy chi thì công ty cũng đang tìm hiểu thêm."],
+    ["Thân,", "Xía,"],
+    ["Quản lý trực tiếp", "Quản lý trực tiếp"]],
+  "Lên văn phòng 5 ngày": [
+    ["Về việc làm việc tại văn phòng 5 ngày mỗi tuần", "Về việc làm việc tại văn phòng 5 ngày mỗi tuần."],
+    ["Chào cả nhà,", "Chào cả nhà,"],
+    ["Từ tháng sau, mọi người lên văn phòng làm đủ 5 ngày nhé, không có ngoại lệ đâu.", "Từ tháng sau, mọi người lên văn phòng làm đủ 5 ngày nhé, không có ngoại lệ mô."],
+    ["Công ty thấy mọi người làm ở nhà tốt quá, nên không yên tâm chút nào.", "Công ty thấy mọi người làm ở nhà tốt quá, nên không yên tâm chút mô."],
+    ["Chỗ gửi xe đã kín, mọi người chịu khó gửi ở bên kia đường nhé.", "Chỗ gửi xe đạ kín, mọi người chịu khó gửi ở bên tê đường nghe."],
+    ["Ai không đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rồi để đó.", "Ai nỏ đồng ý thì cứ nói thẳng, công ty sẽ ghi nhận rồi để đó."],
+    ["Trân trọng,", "Hột trọng,"],
+    ["Ban Giám đốc", "Ban Giám đốc."]],
 };
 const CACHE = new Map(Object.values(TEMPLATES).flat());
 
@@ -796,11 +838,11 @@ const GLOSS = { ni: "này / nay", "rứa": "vậy", chi: "gì", "mô": "đâu / 
   "gấy": "gái", "tề": "kìa", "nác": "nước", "mệ": "bà", "túi": "tối", "trốc": "đầu", "vô": "vào", "bơ": "nên", "sèm": "thèm",
   "mướt": "ướt", "dừ": "giờ (bây giờ)", "chừ": "giờ (bây giờ)", "nỏ": "không", "ả": "cô ấy", "cổ": "cô ấy", "ổng": "ông ấy",
   "bả": "bà ấy", "lạo": "ông ấy", "đó": "đấy", "tê": "kia", "hi": "nhé", "nha": "nhé", "coi": "xem", "đem": "mang", "bui": "vui (?)",
-  "xía": "thân (?)", "hột": "trân / trưởng (?)", "rọng": "ruộng" };
+  "xía": "thân (?)", "đạ": "đã", "nghe": "nhé", "hột": "trân / trưởng (?)", "rọng": "ruộng" };
 
 // Giọng đọc làm sẵn (scripts/tts_mientrung.py): câu → file m4a
 let AUDIO = {};
-fetch("audio.json").then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO = j; refreshPlay(); quizRender(); }).catch(() => {});
+fetch("audio.json", { cache: "no-cache" }).then((r) => r.ok ? r.json() : {}).then((j) => { AUDIO = j; refreshPlay(); quizRender(); }).catch(() => {});
 const player = new Audio();
 let queue = [], lines = [], playing = false;
 player.addEventListener("ended", () => playNext());
