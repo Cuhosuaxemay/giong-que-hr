@@ -1,0 +1,17 @@
+{
+ "decoder_layers": 3,
+ "heads": 6,
+ "d_kv": 64,
+ "model_type": "bart",
+ "eos_token_id": 1,
+ "pad_token_id": 0,
+ "decoder_start_token_id": 1,
+ "files": {
+  "encoder": [
+   "onnx/encoder_model_quantized.0.wasm"
+  ],
+  "decoder": [
+   "onnx/decoder_model_merged_quantized.0.wasm"
+  ]
+ }
+}
