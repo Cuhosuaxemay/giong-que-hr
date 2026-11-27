@@ -10,6 +10,7 @@ Công khai vì minh bạch. Lỗi chính tả được giữ nguyên để đả
 | [02-chua-du-hai.md](02-chua-du-hai.md) | Chuyển hướng sản phẩm sang phòng Nhân sự |
 | [03-ui-startup.md](03-ui-startup.md) | Giao diện hiện tại |
 | [04-github-pages.md](04-github-pages.md) | Repo này |
+| [05-them-mau-thu.md](05-them-mau-thu.md) | 4 mẫu thư mới, 2 lỗi mới |
 
 Tổng thời gian founder viết prompt: khoảng 2 phút.
 Tổng thời gian founder chờ AI: khoảng 4 tiếng, trong đó 3 tiếng là chờ chính founder bấm Allow.

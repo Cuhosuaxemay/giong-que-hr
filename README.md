@@ -30,10 +30,11 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Mức thông cảm dự kiến | 84%¹ |
 | Khả năng khiếu nại | 6%¹ |
 | Miền được hỗ trợ | 1/3 |
-| Lỗi đã biết | 4 |
-| Lỗi đã sửa | 0 |
+| Lỗi đã biết | 6 |
+| Lỗi đã sửa | 1² |
 
 ¹ Do phòng Nhân sự tự chấm. Chưa có khảo sát nào.
+² Lỗi trình duyệt nhớ danh sách voice note cũ. Không ai từng thấy lỗi này.
 
 ## Kiến trúc hệ thống
 
@@ -41,7 +42,7 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 |---|---|---|
 | Chuyển giọng | Model seq2seq 21 triệu tham số, ONNX int8 | Chạy ngay trên trình duyệt. Nội dung email không rời khỏi máy phòng Nhân sự |
 | Runtime | ONNX Runtime Web (WASM) | |
-| Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 5 email mẫu |
+| Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -80,6 +81,8 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | 002 | "Trân trọng," thành "Hột trọng,"; "Trưởng nhóm" thành "Hột nhóm." | Không sửa. Trưởng nhóm đã đồng ý đổi chức danh |
 | 003 | "Làm thêm giờ" thành "mần thêm dừ" (bây giờ) | Không sửa. Sát thực tế hơn bản gốc |
 | 004 | "Sếp ơi, em xin nghỉ" thành "Mưa ơi, em xin nghỉ" | Đang theo dõi |
+| 005 | "Phòng Kế toán" thành "Phòngế toán." | Không sửa. Phòng Kế toán đã đổi tên thành Phòng Tài chính |
+| 006 | "Từ thứ Hai tuần sau" thành "Mai mốt Hai tuần sau" | Đang theo dõi. AI cũng không biết khi nào là thứ Hai |
 
 ## Chạy trên máy
 
