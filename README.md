@@ -10,6 +10,8 @@ Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại ema
 
 **Môi trường production:** https://taolaolab.com/giong-que-hr/ (hoạt động 24/7, cao điểm 17:00 thứ Sáu)
 
+**Bản chạy thử giọng mèn mén:** https://cuhosuaxemay.github.io/giong-que-hr/ (GitHub Pages, deploy từ nhánh `them-giong-men-men`)
+
 ## Tổng quan
 
 Mỗi năm, hàng nghìn email cho nghỉ việc vẫn được gửi bằng giọng phổ thông. Nhân viên đọc tin xấu bằng một giọng xa lạ, và cảm thấy mình bị đối xử xa lạ.
