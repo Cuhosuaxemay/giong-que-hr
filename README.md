@@ -6,7 +6,7 @@
 
 Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại email cho nghỉ việc theo giọng quê của nhân viên, kèm voice note đọc sẵn.
 
-![build](https://img.shields.io/badge/build-passing-brightgreen) ![thông cảm](https://img.shields.io/badge/m%E1%BB%A9c%20th%C3%B4ng%20c%E1%BA%A3m-84%25%20(t%E1%BB%B1%20ch%E1%BA%A5m)-brightgreen) ![miền hỗ trợ](https://img.shields.io/badge/mi%E1%BB%81n%20h%E1%BB%97%20tr%E1%BB%A3-Trung-F2B705) ![backend](https://img.shields.io/badge/backend-kh%C3%B4ng%20c%C3%B3-blue) ![lỗi #001](https://img.shields.io/badge/l%E1%BB%97i%20%23001-kh%C3%B4ng%20s%E1%BB%ADa-red)
+![build](https://img.shields.io/badge/build-passing-brightgreen) ![thông cảm](https://img.shields.io/badge/m%E1%BB%A9c%20th%C3%B4ng%20c%E1%BA%A3m-84%25%20(t%E1%BB%B1%20ch%E1%BA%A5m)-brightgreen) ![miền hỗ trợ](https://img.shields.io/badge/mi%E1%BB%81n%20h%E1%BB%97%20tr%E1%BB%A3-Trung-F2B705) ![giọng hỗ trợ](https://img.shields.io/badge/gi%E1%BB%8Dng%20h%E1%BB%97%20tr%E1%BB%A3-Trung%20%2B%20m%C3%A8n%20m%C3%A9n-brightgreen) ![backend](https://img.shields.io/badge/backend-kh%C3%B4ng%20c%C3%B3-blue) ![lỗi #001](https://img.shields.io/badge/l%E1%BB%97i%20%23001-kh%C3%B4ng%20s%E1%BB%ADa-red)
 
 **Môi trường production:** https://taolaolab.com/giong-que-hr/ (hoạt động 24/7, cao điểm 17:00 thứ Sáu)
 
