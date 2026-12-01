@@ -17,6 +17,7 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Em không làm gì sai cả, chỉ là công ty đã có AI làm việc này rồi. | Em không làm **chi** sai cả, chỉ là công ty đã có AI làm việc **ni** rồi. |
 | Không có gì đâu, em đừng lo. | **Nỏ** có **chi** **mô**, em đừng lo. |
 | Thân,<br>Phòng Nhân sự | **Xía,**<br>Phòng Nhân sự |
+| Công ty rất tiếc phải thông báo với em một tin không vui. | **Con ty rết tiế phái thon báo với en mọt ti khon vui.** (giọng mèn mén) |
 
 **Sứ mệnh:** không nhân viên nào phải nghe tin xấu bằng một giọng xa lạ.
 
@@ -30,7 +31,9 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Mức thông cảm dự kiến | 84%¹ |
 | Khả năng khiếu nại | 6%¹ |
 | Miền được hỗ trợ | 1/3 |
-| Lỗi đã biết | 6 |
+| Giọng được hỗ trợ | 2 (miền Trung, mèn mén) |
+| Chi phí thêm cho giọng mèn mén | 0 đồng, không cần model |
+| Lỗi đã biết | 7 |
 | Lỗi đã sửa | 1² |
 
 ¹ Do phòng Nhân sự tự chấm. Chưa có khảo sát nào.
@@ -83,6 +86,7 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | 004 | "Sếp ơi, em xin nghỉ" thành "Mưa ơi, em xin nghỉ" | Đang theo dõi |
 | 005 | "Phòng Kế toán" thành "Phòngế toán." | Không sửa. Phòng Kế toán đã đổi tên thành Phòng Tài chính |
 | 006 | "Từ thứ Hai tuần sau" thành "Mai mốt Hai tuần sau" | Đang theo dõi. AI cũng không biết khi nào là thứ Hai |
+| 007 | Giọng mèn mén biến "Nguyễn" thành "Nguyễ" | Không sửa. Cả họ đã đồng ý |
 
 ## Chạy trên máy
 
