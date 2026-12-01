@@ -44,6 +44,7 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Thành phần | Công nghệ | Ghi chú |
 |---|---|---|
 | Chuyển giọng | Model seq2seq 21 triệu tham số, ONNX int8 | Chạy ngay trên trình duyệt. Nội dung email không rời khỏi máy phòng Nhân sự |
+| Giọng mèn mén | Bảy quy tắc biểu thức chính quy | Không dùng model, chạy trên từng từ (xem ADR-004) |
 | Runtime | ONNX Runtime Web (WASM) | |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
 | Backend | Không có | Không có server thì không có gì để sập |
@@ -75,6 +76,14 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 **Quyết định.** Chạy toàn bộ trên trình duyệt của người dùng.
 
 **Hệ quả.** Chi phí hạ tầng: 0 đồng. Chi phí điện: do người dùng chịu.
+
+### ADR-004: Giọng mèn mén chạy bằng quy tắc, không bằng model
+
+**Bối cảnh.** Giọng miền Trung cần model vì phải học từ 7.197 câu. Giọng mèn mén thì không: nó là biến âm cơ học, ai nghe vài lần là làm được bằng tay.
+
+**Quyết định.** Không huấn luyện model cho giọng mèn mén. Viết bảy quy tắc bằng biểu thức chính quy, chạy trên từng từ ngay trong trình duyệt.
+
+**Hệ quả.** Chi phí huấn luyện: 0 đồng. Không phải tải 28 MB model để dùng. Mức thông cảm đạt trần 97% vì giọng mèn mén đổi gần như mọi chữ, so với 84% của miền Trung. Chưa có voice note, vì chưa ai thu âm giọng mèn mén.
 
 ## Lỗi đã biết
 
