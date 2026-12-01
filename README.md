@@ -1,5 +1,9 @@
 # Giọng Quê HR
 
+> ## ( RA MẮT ) Thêm tiếng mèn mén, giá không đổi
+>
+> Giọng thứ hai đã có trong bản miễn phí. Không dùng model, không thêm chi phí, không cần tải thêm 28 MB.
+
 Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại email cho nghỉ việc theo giọng quê của nhân viên, kèm voice note đọc sẵn.
 
 ![build](https://img.shields.io/badge/build-passing-brightgreen) ![thông cảm](https://img.shields.io/badge/m%E1%BB%A9c%20th%C3%B4ng%20c%E1%BA%A3m-84%25%20(t%E1%BB%B1%20ch%E1%BA%A5m)-brightgreen) ![miền hỗ trợ](https://img.shields.io/badge/mi%E1%BB%81n%20h%E1%BB%97%20tr%E1%BB%A3-Trung-F2B705) ![backend](https://img.shields.io/badge/backend-kh%C3%B4ng%20c%C3%B3-blue) ![lỗi #001](https://img.shields.io/badge/l%E1%BB%97i%20%23001-kh%C3%B4ng%20s%E1%BB%ADa-red)
@@ -11,6 +15,8 @@ Nền tảng bản địa hoá tin xấu cho phòng Nhân sự. Viết lại ema
 Mỗi năm, hàng nghìn email cho nghỉ việc vẫn được gửi bằng giọng phổ thông. Nhân viên đọc tin xấu bằng một giọng xa lạ, và cảm thấy mình bị đối xử xa lạ.
 
 Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email như bình thường; hệ thống viết lại từng dòng sang giọng quê của nhân viên, đính kèm voice note, và lên lịch gửi vào 17:00 thứ Sáu.
+
+Hiện có hai giọng: **miền Trung** (dùng model 21 triệu tham số) và **mèn mén** (bảy quy tắc biến âm, không cần model). Cả hai chọn được trong ô "Gửi tới".
 
 | Phổ thông | Giọng Quê HR |
 |---|---|
@@ -32,6 +38,7 @@ Giọng Quê HR giải quyết vấn đề đó. Phòng Nhân sự soạn email 
 | Khả năng khiếu nại | 6%¹ |
 | Miền được hỗ trợ | 1/3 |
 | Giọng được hỗ trợ | 2 (miền Trung, mèn mén) |
+| Mức thông cảm của giọng mèn mén | 97%¹ (chạm trần) |
 | Chi phí thêm cho giọng mèn mén | 0 đồng, không cần model |
 | Lỗi đã biết | 7 |
 | Lỗi đã sửa | 1² |
