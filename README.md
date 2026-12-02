@@ -56,6 +56,7 @@ Hiện có hai giọng: **miền Trung** (dùng model 21 triệu tham số) và 
 | Giọng mèn mén | Bảy quy tắc biểu thức chính quy | Không dùng model, chạy trên từng từ (xem ADR-004) |
 | Runtime | ONNX Runtime Web (WASM) | |
 | Voice note | Giọng Quang Sơn (VieNeu-TTS) | Đọc sẵn cho 9 email mẫu |
+| Voice note mèn mén | Giọng Nam Minh (edge-tts) | Đọc sẵn 60 câu, render offline, không cần backend |
 | Backend | Không có | Không có server thì không có gì để sập |
 | Lên lịch gửi | Hằng số `17:00 thứ Sáu` | Không cấu hình được |
 | Chỉ số thông cảm | Công thức nội bộ | Tỉ lệ thuận với số chữ đã đổi |
@@ -92,7 +93,7 @@ Hiện có hai giọng: **miền Trung** (dùng model 21 triệu tham số) và 
 
 **Quyết định.** Không huấn luyện model cho giọng mèn mén. Viết bảy quy tắc bằng biểu thức chính quy, chạy trên từng từ ngay trong trình duyệt.
 
-**Hệ quả.** Chi phí huấn luyện: 0 đồng. Không phải tải 28 MB model để dùng. Mức thông cảm đạt trần 97% vì giọng mèn mén đổi gần như mọi chữ, so với 84% của miền Trung. Chưa có voice note, vì chưa ai thu âm giọng mèn mén.
+**Hệ quả.** Chi phí huấn luyện: 0 đồng. Không phải tải 28 MB model để dùng. Mức thông cảm đạt trần 97% vì giọng mèn mén đổi gần như mọi chữ, so với 84% của miền Trung. Voice note render sẵn bằng giọng Nam Minh, giống cách Quang Sơn đọc email miền Trung.
 
 ## Lỗi đã biết
 

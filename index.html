@@ -915,7 +915,7 @@ function refreshPlay() {
   const ok = lines.length > 0 && lines.every((l) => AUDIO[l]);
   $("play").disabled = !ok;
   $("playText").textContent = playing ? "Đang phát… (bấm để dừng)" : "voice_note.m4a";
-  $("playSub").textContent = ok ? "Quang Sơn đọc · bấm để nghe"
+  $("playSub").textContent = ok ? `${region.kind === "rule" ? "Nam Minh" : "Quang Sơn"} đọc · bấm để nghe`
     : region.kind === "rule" ? "Giọng mèn mén chưa thu âm" : "Chỉ có ở email mẫu";
 }
 $("play").addEventListener("click", () => playLines(lines));
